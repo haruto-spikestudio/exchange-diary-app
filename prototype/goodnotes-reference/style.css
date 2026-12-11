@@ -26,13 +26,12 @@
   --font: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
   --handwriting: "Hiragino Maru Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
 
-  /* 文字階層：濃い黒は使わず、落ち着いたスレート寄りに。
-     本文 #55555e は --paper 上で 7:1 を確保（WCAG AA）。 */
+  /* 文字階層：本文 #55555e と --paper #f8f6f1 の比は約 6.83:1。 */
   --ink: #45454e;
   --ink-strong: #3d3d48;     /* タイトル向け（かつての near-black をやめる） */
   --ink-soft: #55555e;       /* 本文向け */
-  --muted: #74747c;          /* セカンダリ本文（AA 4.7:1） */
-  --muted-warm: #797976;     /* セクション見出し・meta 向け */
+  --muted: #6b6b72;          /* セカンダリ本文 */
+  --muted-warm: #6a6a68;     /* セクション見出し・meta 向け */
   --line: #ebe9e3;
 
   /* 文字スケール：4段＋ hero / eyebrow。小→大で機械的に識別できる刻みに */
@@ -54,12 +53,10 @@
   --space-7: 28px;
   --space-8: 32px;
 
-  /* アクセント：濃いテラコッタをやめて、ソフトなコーラル/サーモンに寄せる。
-     accent #d38f73 は白上でちょうど 3.1:1（グラフィック要素向け、本文には使わない）
-     accent-text は本文/アイコン向けに 4.6:1 以上を確保 */
+  /* アクセントは面・装飾用、accent-text は文字用。 */
   --accent: #d38f73;          /* ソフトコーラル（面・バッジ向け） */
-  --accent-deep: #b06b4c;     /* 強調（アイコン・押下）。4.6:1 */
-  --accent-text: #a05f45;     /* 文字として使う accent（AA 5.4:1） */
+  --accent-deep: #b06b4c;     /* 装飾・アイコン向け */
+  --accent-text: #88513b;     /* 文字として使うアクセント */
   --accent-soft: #f6e0d2;
   --accent-on: #ffffff;       /* accent 上の文字 */
   --accent-cool: #8e99a8;     /* 冷色セカンダリ */
@@ -236,7 +233,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
   transition: background .12s;
 }
 .icon-button:active{ background:rgba(0,0,0,.06); }
-.top-label{ font-size:11px; color:#998778; letter-spacing:.06em; margin-right:4px; }
+.top-label{ font-size:11px; color:var(--muted); letter-spacing:.06em; margin-right:4px; }
 
 /* コンテンツ共通 */
 .scroll{ flex:1; overflow:auto; overscroll-behavior:contain; position:relative; }
@@ -460,12 +457,12 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 }
 .notice p{ font-size:13px; line-height:1.75; margin:10px 0 0; color:var(--ink-soft); }
 .text-action{
-  color:var(--accent); font-size:12.5px; font-weight:700; min-height:40px;
+  color:var(--accent-text); font-size:12.5px; font-weight:700; min-height:40px;
   letter-spacing:.005em;
 }
-.text-action:active{ color: var(--accent-deep); }
+.text-action:active{ color: var(--accent-text); }
 
-/* 主ボタン＝ソフトピーチ×テラコッタ文字。濃い塗りを避けつつ identity と AA を両立 */
+/* 主ボタン：グラデーションの暗い端では文字との比が約 4.15:1。 */
 .primary{
   min-height:50px; padding:0 20px; border-radius: var(--radius-md);
   display:flex; gap:9px; align-items:center; justify-content:center;
@@ -667,7 +664,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
   display:flex; justify-content:space-between; align-items:center;
   margin-bottom:8px;
 }
-.deco-panel-title span{ font-size:10px; font-weight:400; color:#9f8f7e; }
+.deco-panel-title span{ font-size:10px; font-weight:400; color:var(--muted); }
 
 /* ペン */
 .pen-options{
@@ -687,7 +684,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .pen-choice.active{
   border-color: transparent;
   background: linear-gradient(180deg,#fff5e8,#f6d8c0);
-  color:#b06e52;
+  color:var(--accent-text);
   box-shadow: 0 3px 8px rgba(199,118,70,.2), inset 0 1px 0 rgba(255,255,255,.7);
 }
 .pen-sample{
@@ -733,7 +730,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 }
 .ink-choice.active{ box-shadow: 0 0 0 2.5px var(--accent), 0 2px 5px rgba(199,118,70,.35); }
 .undo-link{
-  margin-left:auto; color:var(--accent); font-size:11px; font-weight:600;
+  margin-left:auto; color:var(--accent-text); font-size:11px; font-weight:600;
   min-height:28px; white-space:nowrap;
 }
 
@@ -743,14 +740,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 }
 .stamp-tabs::-webkit-scrollbar{ display:none; }
 .stamp-tabs button{
-  font-size:11px; color:#9c8b74; min-height:30px;
+  font-size:11px; color:var(--muted); min-height:30px;
   padding:5px 11px; border-radius:999px;
   background: rgba(255,255,255,.55);
   white-space:nowrap;
 }
 .stamp-tabs button.active{
   background: linear-gradient(180deg,#fff,#f8d5be);
-  color:#b06e52; font-weight:800;
+  color:var(--accent-text); font-weight:800;
   box-shadow: 0 2px 6px rgba(199,118,70,.2);
 }
 .stamp-options{
@@ -856,10 +853,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .editor-subbar{
   display:flex; align-items:center; justify-content:space-between;
   margin:8px 10px 0; padding:0 14px; min-height:40px; border-radius:14px;
-  color:#8f7f6c; font-size:11px;
+  color:#58585e; font-size:11px;
 }
 .editor-subbar button{
-  min-height:40px; color:var(--accent); font-weight:700; font-size:11px; white-space:nowrap;
+  min-height:40px; color:var(--accent-text); font-weight:700; font-size:11px; white-space:nowrap;
 }
 
 /* ---- ページ（紙） ---- */
@@ -936,7 +933,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 }
 .placed-field label, .placed-label{
   display:block; font-family: var(--handwriting);
-  font-size:14px; color:#9c7a52; margin-bottom:4px; line-height:1;
+  font-size:14px; color:#8b6d49; margin-bottom:4px; line-height:1;
 }
 .placed-field textarea{
   width:100%; min-height:62px; padding:2px 0;
@@ -1093,11 +1090,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .nav-item{
   min-width:70px; display:flex; flex-direction:column;
   align-items:center; justify-content:center; gap:3px;
-  color:#8f7f6c; font-size:10px; font-weight:700;
+  color:#90583e; font-size:10px; font-weight:700;
   transition: color .18s ease-out;
 }
 .nav-item.active{
-  color: var(--accent-deep);
+  color: #90583e;
 }
 .nav-item.active .icon{
   filter: drop-shadow(0 1px 2px rgba(199,118,70,.35));
@@ -1117,7 +1114,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
   border:.5px solid #f3c6b1;
   border-radius: var(--radius-md);
   padding:14px 16px;
-  margin:18px 0; color:#9f7261; font-size:12.5px; line-height:1.75;
+  margin:18px 0; color:#896253; font-size:12.5px; line-height:1.75;
   box-shadow: var(--shadow-warm-xs);
 }
 .link-box{
@@ -1249,7 +1246,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .stamp-field.ribbon,.stamp-option.ribbon{ color:#a8694e; background:#fdeedd; border-color:#e9c4a7; }
 .stamp-field.ribbon-green,.stamp-option.ribbon-green{ color:#5a7f66; background:#eaf2e4; border-color:#bcd2b4; border-radius:6px; }
 .stamp-field.ribbon-pink,.stamp-option.ribbon-pink{ color:#a56281; background:#fbeef3; border-color:#e3bccf; border-radius:6px; }
-.nav-write{ color: var(--accent-text); }
+.nav-write{ color: #90583e; }
 .nav-write-icon{ display:grid; place-items:center; width:42px; height:42px; margin-top:-14px; border-radius:50%; background:linear-gradient(180deg,#fde0cc,#f8c6a9); color: var(--accent-text); box-shadow:0 2px 6px rgba(200,160,135,.22), 0 0 0 2.5px rgba(255,255,255,.7); }
 .reaction.unavailable{ border:1px dashed #826f60; opacity:.55; box-shadow:none; cursor:not-allowed; }
 @media (max-width:340px){ .cover-mark b{ font-size:16px; } .list-view .cover-mark{ font-size:6px; } }
@@ -1299,7 +1296,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
    - 情報密度：hero と絞り込み行をコンパクト化
    - 可操作性：ツール/パネルの状態表現を強化、グラブハンドル導入
    - 動き：タップとツール切替に微細な演出。reduced-motion 尊重
-   - 文字：4段スケールと AA コントラストで統一
+   - 文字：4段スケールを適用
    ============================================================ */
 
 /* ---- 共通：タップ時の微細な押し込みフィードバック ---- */
@@ -1524,10 +1521,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .section-head h2{ color: var(--muted-warm); font-size: var(--text-sm); }
 .subtle{ color: var(--muted); }
 .book-meta, .history small, .type-option p, .tip{ color: var(--muted); }
+.editor-workspace .tip{ color:#58585e; }
 .book-name{ color: var(--ink-strong); }
 .history strong{ color: var(--ink-strong); }
 
-/* notice.turn 内のテキストを AA 準拠へ */
+/* notice.turn 内の本文色 */
 .notice.turn p{ color: var(--ink-strong); }
 .notice.turn{ color: var(--ink-strong); }
 
