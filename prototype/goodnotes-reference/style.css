@@ -56,7 +56,7 @@
   /* アクセントは面・装飾用、accent-text は文字用。 */
   --accent: #d38f73;          /* ソフトコーラル（面・バッジ向け） */
   --accent-deep: #b06b4c;     /* 装飾・アイコン向け */
-  --accent-text: #88513b;     /* 文字として使うアクセント */
+  --accent-text: #7f4b37;     /* 文字として使うアクセント */
   --accent-soft: #f6e0d2;
   --accent-on: #ffffff;       /* accent 上の文字 */
   --accent-cool: #8e99a8;     /* 冷色セカンダリ */
@@ -462,7 +462,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 }
 .text-action:active{ color: var(--accent-text); }
 
-/* 主ボタン：グラデーションの暗い端では文字との比が約 4.15:1。 */
+/* 主ボタン：グラデーションの暗い端では文字との比が約 4.60:1。 */
 .primary{
   min-height:50px; padding:0 20px; border-radius: var(--radius-md);
   display:flex; gap:9px; align-items:center; justify-content:center;
@@ -933,7 +933,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 }
 .placed-field label, .placed-label{
   display:block; font-family: var(--handwriting);
-  font-size:14px; color:#8b6d49; margin-bottom:4px; line-height:1;
+  font-size:14px; color:#876a47; margin-bottom:4px; line-height:1;
 }
 .placed-field textarea{
   width:100%; min-height:62px; padding:2px 0;
@@ -1235,7 +1235,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .notice.turn .tag{ background:linear-gradient(180deg,#fde0cc,#f9c9ae); color: var(--accent-text); box-shadow:0 1px 3px rgba(190,140,110,.18); }
 .primary{ box-shadow:0 6px 14px rgba(199,118,70,.24),0 2px 4px rgba(199,118,70,.10),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.08); }
 .primary.quiet{ background:linear-gradient(180deg,#f7e8dc,#eed6c3); color: var(--accent-text); box-shadow:0 2px 6px rgba(190,160,135,.14),inset 0 1px 0 rgba(255,255,255,.7); }
-.primary:active{ filter:brightness(.9); }
+.primary:active{ filter:brightness(.99); }
 .deco-panel{ padding-top:4px; }
 .deco-panel.collapsed{ padding-bottom:4px; }
 .panel-toggle{ touch-action:pan-x; min-height:34px; width:100%; color:#70452e; font-size:12px; font-weight:700; text-align:center; }
@@ -1330,7 +1330,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
   border-radius: var(--radius-lg);
 }
 .library-content .heading-row h1{ font-size: var(--text-xl); }
-.library-content .heading-row p{ font-size: var(--text-sm); margin-top: 6px; color: var(--muted); }
+.library-content .heading-row p{ font-size: var(--text-sm); margin-top: 6px; color: #68686f; }
 .library-content .heading-row::after{ top: var(--space-4); right: var(--space-4); font-size: 15px; }
 
 /* 絞り込みと表示切替を1行へ統合（下の .library-filter は本棚メタ行に転用） */
