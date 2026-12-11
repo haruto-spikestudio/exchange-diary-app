@@ -1,3 +1,11 @@
+@font-face {
+  font-family: Yomogi;
+  src: url("fonts/Yomogi-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* ==========================================================
    交換日記アプリ プロトタイプ
    方向性：GoodNotes 的な紙とツール × iOS の Liquid Glass ×
@@ -208,13 +216,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
     0 16px 42px rgba(60,42,20,.10);
 }
 
-/* ステータスバー・トップバー */
-.status{
-  height:39px; flex:none;
-  display:flex; align-items:center; justify-content:space-between;
-  padding:0 25px; font-size:12px; font-weight:700; letter-spacing:.02em;
-}
-.status-right{ font-size:11px; letter-spacing:.1em; }
+/* トップバー */
 .topbar{
   position:relative; z-index:3;
   height:52px; flex:none;

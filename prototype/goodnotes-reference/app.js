@@ -158,7 +158,7 @@ const data = [
 ];
 function currentOrder(book) { return book.name==='いつもの3人'&&state.sent?['みお','はな','あなた']:book.order; }
 
-function header(title,back='library',right='') { return `<div class="status"><span>9:41</span><span class="status-right">● ▰</span></div><header class="topbar glass">${iconButton('back','戻る',`go:${back}`)}<strong>${title}</strong>${right}</header>`; }
+function header(title,back='library',right='') { return `<header class="topbar glass">${iconButton('back','戻る',`go:${back}`)}<strong>${title}</strong>${right}</header>`; }
 function nav(active='library') { return `<nav class="bottom-nav glass" aria-label="メインナビゲーション"><button class="nav-item ${active==='library'?'active':''}" data-action="go:library">${icons('book')}<span>日記帳</span></button><button class="nav-item nav-write" data-action="go:templates"><span class="nav-write-icon">${icons('plus')}</span><span>書く</span></button><button class="nav-item" data-action="go:invite">${icons('users')}<span>招待</span></button></nav>`; }
 function toast(message) { document.querySelector('.feedback')?.remove(); const n=document.createElement('div');n.className='feedback';n.setAttribute('role','status');n.textContent=message;app.append(n);setTimeout(()=>n.remove(),message.includes('まだ自分の番')?4000:2400); }
 
@@ -172,7 +172,7 @@ function library() {
   };
   const chips=[['all','すべて'],['turn','あなたの番'],['new','新着']].map(([k,v])=>`<button class="filter-chip ${state.filter===k?'selected':''}" aria-pressed="${state.filter===k}" data-action="filter:${k}">${v}</button>`).join('');
   const viewTools=[['grid','表紙表示'],['list','リスト表示']].map(([view,label])=>`<button class="view-option ${state.view===view?'active':''}" aria-label="${label}" aria-pressed="${state.view===view}" data-action="view:${view}">${icons(view)}</button>`).join('');
-  return `<div class="status"><span>9:41</span><span class="status-right">● ▰</span></div><header class="topbar glass library-top"><strong>交換日記</strong>${iconButton('search','検索','focus-search')}${iconButton('plus','日記帳を作る','unavailable:日記帳の新規作成は表示例です')}</header><main class="scroll"><div class="content library-content"><div class="heading-row"><div><h1>日記帳</h1><p>友だちとつづる、いつもの日々。</p></div></div><label class="search-box">${icons('search')}<input id="search" type="search" placeholder="日記帳を探す" value="${escapeHtml(state.search)}" aria-label="日記帳を検索"></label><div class="library-chip-row"><div class="filter-chips" aria-label="日記帳を絞り込み">${chips}</div><div class="library-tools" role="group" aria-label="表示切替">${viewTools}</div></div><div class="library-meta-row"><span class="filter-label">${books.length} 冊 <span class="subtle"> · あなたの番・新着 順</span></span></div><div class="grid library-grid ${state.view==='list'?'list-view':''}">${books.map(card).join('') || '<p class="empty">該当する日記帳はありません</p>'}</div></div></main>${nav()}`;
+  return `<header class="topbar glass library-top"><strong>交換日記</strong>${iconButton('search','検索','focus-search')}${iconButton('plus','日記帳を作る','unavailable:日記帳の新規作成は表示例です')}</header><main class="scroll"><div class="content library-content"><div class="heading-row"><div><h1>日記帳</h1><p>友だちとつづる、いつもの日々。</p></div></div><label class="search-box">${icons('search')}<input id="search" type="search" placeholder="日記帳を探す" value="${escapeHtml(state.search)}" aria-label="日記帳を検索"></label><div class="library-chip-row"><div class="filter-chips" aria-label="日記帳を絞り込み">${chips}</div><div class="library-tools" role="group" aria-label="表示切替">${viewTools}</div></div><div class="library-meta-row"><span class="filter-label">${books.length} 冊 <span class="subtle"> · あなたの番・新着 順</span></span></div><div class="grid library-grid ${state.view==='list'?'list-view':''}">${books.map(card).join('') || '<p class="empty">該当する日記帳はありません</p>'}</div></div></main>${nav()}`;
 }
 function notebook() {
   const b=data.find(x=>x.name===state.notebook)||data[0];const own=b.name==='いつもの3人'&&!state.sent;const current=own?'あなた':(b.current||'みお');
@@ -207,7 +207,7 @@ function templatesScreen() {
 const toolList=[['select','選択'],['pen','ペン'],['eraser','消しゴム'],['text','文字'],['image','写真'],['sticker','スタンプ']];
 function toolbar() {return `<div class="toolbar glass" role="toolbar" aria-label="編集ツール">${toolList.map(([n,t])=>`<button class="tool ${state.tool===n?'active':''}" data-action="tool:${n}" aria-label="${t}" aria-pressed="${state.tool===n}">${icons(n)}<span>${t}</span></button>`).join('')}</div>`;}
 const fonts=[['sans','ゴシック'],['serif','明朝'],['rounded','まる文字'],['hand','手書き風']];
-function fontFamily(f){return ({sans:'-apple-system, BlinkMacSystemFont, sans-serif',serif:'Hiragino Mincho ProN, Yu Mincho, serif',rounded:'Hiragino Maru Gothic ProN, sans-serif',hand:'Hiragino Maru Gothic ProN, cursive'})[f]||'-apple-system, BlinkMacSystemFont, sans-serif';}
+function fontFamily(f){return ({sans:'-apple-system, BlinkMacSystemFont, sans-serif',serif:'Hiragino Mincho ProN, Yu Mincho, serif',rounded:'Hiragino Maru Gothic ProN, sans-serif',hand:'Yomogi, cursive'})[f]||'-apple-system, BlinkMacSystemFont, sans-serif';}
 function textStyle(f){return `font-family:${fontFamily(f.font)};font-size:${f.size||14}px;color:${f.color||'#3a2f24'}`;}
 function toolPanel(){
  const toggle=`<button class="panel-toggle" data-action="toggle-panel" aria-expanded="${state.panelOpen}" aria-controls="deco-options">${state.panelOpen?'− とじる':'＋ オプション'}</button>`;
