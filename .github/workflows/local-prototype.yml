@@ -1,0 +1,47 @@
+name: Local prototype checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      CI: true
+      FLUTTER_SUPPRESS_ANALYTICS: true
+      DART_SUPPRESS_ANALYTICS: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.9'
+          channel: stable
+          cache: true
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 3.6.0
+      - name: Fetch Flutter dependencies
+        run: flutter pub get
+        working-directory: app
+      - name: Analyze and test Flutter
+        working-directory: app
+        run: |
+          flutter analyze
+          flutter test
+      - name: Start local Supabase
+        run: |
+          if ! supabase start --exclude realtime,imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor,mailpit > "$RUNNER_TEMP/supabase-start.log" 2>&1; then
+            echo 'Local Supabase startup failed; startup output is withheld because it contains local keys.'
+            exit 1
+          fi
+      - name: Test client authorization
+        run: supabase db test supabase/tests/authorization.test.sql
+      - name: Test invitation concurrency
+        run: python3 scripts/test_invite_race.py
+      - name: Test Storage API and Flutter connection
+        run: python3 scripts/test_local_api.py
