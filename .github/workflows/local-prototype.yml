@@ -40,8 +40,14 @@ jobs:
             exit 1
           fi
       - name: Test client authorization
-        run: supabase db test supabase/tests/authorization.test.sql
+        run: supabase db test
       - name: Test invitation concurrency
         run: python3 scripts/test_invite_race.py
+      - name: Test concurrent blocks
+        run: python3 scripts/test_block_race.py
+      - name: Test concurrent exit
+        run: python3 scripts/test_exit_race.py
       - name: Test Storage API and Flutter connection
         run: python3 scripts/test_local_api.py
+      - name: Test photo deletion and retry
+        run: python3 scripts/test_photo_deletion.py

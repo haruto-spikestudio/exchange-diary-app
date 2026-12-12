@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local HTTP and Flutter integration checks. No service-role API key is used."""
+"""Local HTTP and Flutter checks; service credentials are used only for fixture cleanup."""
 import concurrent.futures
 import json
 import os
@@ -14,6 +14,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+import drain_photo_deletions as photo_worker
 
 
 root = Path(__file__).resolve().parent.parent
@@ -183,16 +184,13 @@ try:
     subprocess.run(['flutter', 'test', 'test/local_connection_test.dart'], cwd=root / 'app', env=environment, check=True)
     print('PASS: Flutter local sign-in and diary list')
 finally:
-    if uploaded_paths and users:
-        try:
-            sql("update public.photo_refs set page_id=null,draft_id='%s' where id='%s';" % (draft, photo))
-            code, _ = request('DELETE', '/storage/v1/object/diary-photos', {'prefixes': uploaded_paths}, users[0]['token'])
-            if code not in (200, 204):
-                print('WARN: local test object cleanup returned HTTP %d' % code, file=sys.stderr)
-        except Exception:
-            print('WARN: could not clean up local test object', file=sys.stderr)
     try:
+        names = json.loads(scalar_sql("select coalesce(json_agg(object_name),'[]'::json) from public.photo_refs where diary_id='%s';" % diary))
         sql("delete from public.diaries where id='%s';" % diary)
+        for name in names:
+            if photo_worker.cycle(db, base, status['SERVICE_ROLE_KEY'], name) == 0:
+                # These names are synthetic UUID paths produced by this test.
+                sql("delete from private.photo_deletion_queue where object_name='%s';" % name)
         if users:
             sql('delete from auth.users where id in (%s);' % ','.join("'%s'" % u['id'] for u in users))
     except Exception:

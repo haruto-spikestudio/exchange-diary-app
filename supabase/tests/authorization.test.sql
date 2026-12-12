@@ -47,7 +47,8 @@ select set_config('request.jwt.claims','{"sub":"10000000-0000-0000-0000-00000000
 select is((select count(*) from public.diaries),1::bigint,'member reads diary');
 select is((select count(*) from public.pages),2::bigint,'member reads pages');
 select is((select count(*) from public.drafts),1::bigint,'owner reads own draft');
-select lives_ok($$update public.drafts set content='{"owner":true}' where id='40000000-0000-0000-0000-000000000001'$$,'owner updates draft');
+with changed as (update public.drafts set content='{"owner":true}' where id='40000000-0000-0000-0000-000000000001' returning 1)
+select is((select count(*) from changed),0::bigint,'owner cannot bypass the draft version API');
 select lives_ok($$insert into public.comments (page_id,diary_id,author_id,body) values ('30000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001',repeat('x',200))$$,'200 character comment accepted');
 select throws_ok($$insert into public.comments (page_id,diary_id,author_id,body) values ('30000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001',repeat('x',201))$$,'23514',null,'201 character comment rejected');
 select is(public.join_diary('60000000-0000-0000-0000-000000000001')->>'status','already_member','existing member does not consume invite');
