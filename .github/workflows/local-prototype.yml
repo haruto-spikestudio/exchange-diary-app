@@ -47,6 +47,8 @@ jobs:
         run: python3 scripts/test_block_race.py
       - name: Test concurrent exit
         run: python3 scripts/test_exit_race.py
+      - name: Test concurrent draft deletion
+        run: python3 scripts/test_draft_open_race.py
       - name: Test Storage API and Flutter connection
         run: python3 scripts/test_local_api.py
       - name: Test photo deletion and retry

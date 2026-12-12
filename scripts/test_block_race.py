@@ -35,6 +35,13 @@ try:
         time.sleep(.03)
     else:
         raise RuntimeError('could not obtain fixture lock')
+    # No owned block exists yet. An unrelated caller must be rejected without
+    # waiting on, or taking, the diary lock.
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+        denied = pool.submit(sql, "begin; set local role authenticated; select set_config('request.jwt.claim.sub','%s',true); select public.unblock_member('%s','%s'); commit;" % (users[0], diary, users[2]))
+        if json.loads(denied.result(timeout=2).splitlines()[-1])['status'] != 'invalid':
+            raise RuntimeError('unowned unblock did not reject before diary lock')
+    print('PASS: unowned unblock does not wait for the diary lock')
     def block(user, suffix):
         output = sql("set application_name='%s_%s'; begin; set local role authenticated; select set_config('request.jwt.claim.sub','%s',true); select public.block_member('%s','%s'); commit;" % (name, suffix, user, diary, users[2]))
         return json.loads(output.splitlines()[-1])['status']

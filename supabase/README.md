@@ -8,6 +8,7 @@ supabase db test
 python3 scripts/test_invite_race.py
 python3 scripts/test_block_race.py
 python3 scripts/test_exit_race.py
+python3 scripts/test_draft_open_race.py
 python3 scripts/test_local_api.py
 python3 scripts/test_photo_deletion.py
 ```

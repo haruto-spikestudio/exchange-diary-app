@@ -52,7 +52,7 @@ create trigger member_write_lock before insert on public.photo_refs for each row
 create function private.remove_member(p_diary uuid, p_user uuid) returns void
 language plpgsql security definer set search_path = ''
 as $$
-declare v_round uuid; v_number integer; v_next uuid[]; v_round_id uuid;
+declare v_round uuid; v_number integer; v_next uuid[]; v_round_id uuid; v_current_changed boolean := false;
 begin
   update public.diary_members set left_at = clock_timestamp(), exit_cleaned = true
     where diary_id = p_diary and user_id = p_user and left_at is null;
@@ -66,10 +66,11 @@ begin
   delete from public.pages where diary_id = p_diary and author_id = p_user;
   delete from public.drafts where diary_id = p_diary and author_id = p_user;
   update public.diaries set next_order = array_remove(next_order, p_user),
-    current_order_version = current_order_version + 1, next_order_version = next_order_version + 1
+    next_order_version = next_order_version + 1
     where id = p_diary;
   select id,number into v_round,v_number from public.rounds where diary_id = p_diary order by number desc limit 1;
   delete from public.round_turns where round_id = v_round and user_id = p_user and status = 'pending';
+  v_current_changed := found;
   if not exists (select 1 from public.diary_members where diary_id = p_diary and left_at is null) then
     delete from public.diaries where id = p_diary;
   elsif v_round is not null and not exists (select 1 from public.round_turns where round_id = v_round and status = 'pending') then
@@ -78,6 +79,10 @@ begin
     insert into public.round_turns (round_id,diary_id,user_id,position)
       select v_round_id,p_diary,u.id,u.pos::integer from unnest(v_next) with ordinality as u(id,pos)
       join public.diary_members m on m.diary_id = p_diary and m.user_id = u.id and m.left_at is null;
+    v_current_changed := true;
+  end if;
+  if v_current_changed then
+    update public.diaries set current_order_version = current_order_version + 1 where id = p_diary;
   end if;
 end;
 $$;
@@ -125,11 +130,11 @@ $$;
 revoke all on function public.block_member(uuid,uuid) from public, anon;
 grant execute on function public.block_member(uuid,uuid) to authenticated;
 
-create function public.list_blocked_people() returns table (diary_id uuid, diary_title text, blocked_id uuid, created_at timestamptz)
+create function public.list_blocked_people() returns table (diary_id uuid, blocked_id uuid)
 language sql stable security definer set search_path = ''
 as $$
-  select b.diary_id,d.title,b.blocked_id,b.created_at from public.blocks b
-  join public.diaries d on d.id=b.diary_id where b.blocker_id=auth.uid() order by b.created_at,b.diary_id,b.blocked_id;
+  select b.diary_id,b.blocked_id from public.blocks b
+  where b.blocker_id=auth.uid() order by b.created_at,b.diary_id,b.blocked_id;
 $$;
 revoke all on function public.list_blocked_people() from public, anon;
 grant execute on function public.list_blocked_people() to authenticated;
@@ -137,8 +142,12 @@ create function public.unblock_member(p_diary uuid,p_target uuid) returns jsonb
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  if auth.uid() is null then return jsonb_build_object('status','invalid'); end if;
+  if auth.uid() is null or not exists(select 1 from public.blocks
+      where diary_id=p_diary and blocker_id=auth.uid() and blocked_id=p_target) then
+    return jsonb_build_object('status','invalid');
+  end if;
   perform 1 from public.diaries where id=p_diary for update;
+  if not found then return jsonb_build_object('status','invalid'); end if;
   delete from public.blocks where diary_id=p_diary and blocker_id=auth.uid() and blocked_id=p_target;
   if not found then return jsonb_build_object('status','invalid'); end if;
   return jsonb_build_object('status','unblocked');

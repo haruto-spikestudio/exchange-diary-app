@@ -50,7 +50,10 @@ begin
   ) then return jsonb_build_object('status', 'invalid'); end if;
   insert into public.drafts (diary_id, author_id) values (p_diary_id, v_user)
     on conflict (diary_id, author_id) do nothing;
-  select * into v_draft from public.drafts where diary_id = p_diary_id and author_id = v_user;
+  -- A direct DELETE may commit after ON CONFLICT and before this read. Lock an
+  -- existing row through the response, or explicitly fail if it disappeared.
+  select * into v_draft from public.drafts where diary_id = p_diary_id and author_id = v_user for update;
+  if not found then return jsonb_build_object('status', 'invalid'); end if;
   return jsonb_build_object('status', 'ok', 'draft_id', v_draft.id, 'version', v_draft.version, 'content', v_draft.content);
 end;
 $$;
