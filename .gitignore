@@ -1,0 +1,14 @@
+# Local configuration and generated credentials (including local development keys)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Flutter and Dart generated files
+.dart_tool/
+.flutter-plugins*
+.packages
+build/
+app/ios/Flutter/Generated.xcconfig
+app/ios/Flutter/flutter_export_environment.sh
