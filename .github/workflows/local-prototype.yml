@@ -35,10 +35,13 @@ jobs:
           flutter test
       - name: Start local Supabase
         run: |
+          python3 -c 'from pathlib import Path; import re; p=Path("supabase/config.jsonc"); s=p.read_text().replace("seabiscuit", "diary_issue11_retry"); s=re.sub(r"\b543(\d\d)\b", lambda m: "564"+m.group(1), s); p.write_text(s.replace("8083", "5683"))'
           if ! supabase start --exclude realtime,imgproxy,postgres-meta,studio,edge-runtime,logflare,vector,supavisor,mailpit > "$RUNNER_TEMP/supabase-start.log" 2>&1; then
             echo 'Local Supabase startup failed; startup output is withheld because it contains local keys.'
             exit 1
           fi
+      - name: Test automatic photo deletion retry
+        run: python3 scripts/test_photo_deletion_watch.py
       - name: Test client authorization
         run: supabase db test
       - name: Test invitation concurrency
