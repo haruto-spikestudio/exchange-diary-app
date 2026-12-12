@@ -71,8 +71,10 @@ create table public.invites (
   issuer_id uuid not null references auth.users on delete cascade,
   created_at timestamptz not null default now(),
   revoked_at timestamptz,
+  revocation_reason text check (revocation_reason in ('manual', 'full')),
   used_at timestamptz,
   used_by uuid references auth.users,
+  check ((revoked_at is null) = (revocation_reason is null)),
   check ((used_at is null) = (used_by is null))
 );
 create table public.reactions (
@@ -108,10 +110,10 @@ as $$
 declare v_count integer;
 begin
   if new.draft_id is not null then
-    perform 1 from public.drafts where id = new.draft_id for update;
+    perform 1 from public.drafts where id = new.draft_id for no key update;
     select count(*) into v_count from public.photo_refs where draft_id = new.draft_id and id <> new.id;
   else
-    perform 1 from public.pages where id = new.page_id for update;
+    perform 1 from public.pages where id = new.page_id for no key update;
     select count(*) into v_count from public.photo_refs where page_id = new.page_id and id <> new.id;
   end if;
   if v_count >= 5 then raise exception 'photo limit exceeded' using errcode = '23514'; end if;
@@ -119,40 +121,47 @@ begin
 end;
 $$;
 revoke all on function private.limit_photos() from public;
-create trigger photo_limit before insert or update of draft_id, page_id on public.photo_refs
+-- AFTER runs only after the INSERT/UPDATE RLS checks have accepted the row.
+-- NO KEY UPDATE serializes counts without conflicting with the FK key-share locks.
+create trigger photo_limit after insert or update of draft_id, page_id on public.photo_refs
 for each row execute function private.limit_photos();
 
 -- The diary lock must also be used by future exit, block and invite-revoke RPCs.
-create function public.join_diary(p_token uuid) returns text
+create function public.join_diary(p_token uuid) returns jsonb
 language plpgsql security definer set search_path = ''
 as $$
-declare v_diary uuid; v_invite public.invites%rowtype; v_count integer; v_user uuid := auth.uid();
+declare v_diary uuid; v_title text; v_invite public.invites%rowtype; v_count integer; v_user uuid := auth.uid();
 begin
-  if v_user is null then return 'invalid'; end if;
+  if v_user is null then return jsonb_build_object('status', 'invalid'); end if;
   select diary_id into v_diary from public.invites where token = p_token;
-  if v_diary is null then return 'invalid'; end if;
-  perform 1 from public.diaries where id = v_diary for update;
-  if not found then return 'invalid'; end if;
+  if v_diary is null then return jsonb_build_object('status', 'invalid'); end if;
+  select title into v_title from public.diaries where id = v_diary for update;
+  if not found then return jsonb_build_object('status', 'invalid'); end if;
   select * into v_invite from public.invites where token = p_token for update;
-  if not found or v_invite.used_at is not null or v_invite.revoked_at is not null
+  if not found or v_invite.used_at is not null
      or v_invite.created_at > clock_timestamp()
      or v_invite.created_at <= clock_timestamp() - interval '24 hours'
      or not exists (select 1 from public.diary_members where diary_id = v_diary and user_id = v_invite.issuer_id and left_at is null)
      or exists (select 1 from public.blocks where diary_id = v_diary and blocked_id = v_invite.issuer_id)
-  then return 'invalid'; end if;
-  if exists (select 1 from public.blocks where diary_id = v_diary and blocked_id = v_user) then return 'blocked'; end if;
-  if exists (select 1 from public.diary_members where diary_id = v_diary and user_id = v_user and left_at is null) then return 'already_member'; end if;
+  then return jsonb_build_object('status', 'invalid'); end if;
+  if v_invite.revocation_reason = 'full' then
+    return jsonb_build_object('status', 'full', 'diary_name', v_title);
+  end if;
+  if v_invite.revoked_at is not null then return jsonb_build_object('status', 'invalid'); end if;
+  if exists (select 1 from public.blocks where diary_id = v_diary and blocked_id = v_user) then return jsonb_build_object('status', 'blocked'); end if;
+  if exists (select 1 from public.diary_members where diary_id = v_diary and user_id = v_user and left_at is null) then return jsonb_build_object('status', 'already_member'); end if;
+  -- Until exit cleanup and invite revocation exist, old members must not regain access.
+  if exists (select 1 from public.diary_members where diary_id = v_diary and user_id = v_user) then return jsonb_build_object('status', 'former_member'); end if;
   select count(*) into v_count from public.diary_members where diary_id = v_diary and left_at is null;
-  if v_count >= 10 then return 'full'; end if;
+  if v_count >= 10 then return jsonb_build_object('status', 'full', 'diary_name', v_title); end if;
   insert into public.diary_members (diary_id, user_id, joined_at, left_at)
-    values (v_diary, v_user, clock_timestamp(), null)
-    on conflict (diary_id, user_id) do update set joined_at = excluded.joined_at, left_at = null;
+    values (v_diary, v_user, clock_timestamp(), null);
   update public.invites set used_at = clock_timestamp(), used_by = v_user where token = p_token;
   if v_count + 1 = 10 then
-    update public.invites set revoked_at = clock_timestamp()
+    update public.invites set revoked_at = clock_timestamp(), revocation_reason = 'full'
       where diary_id = v_diary and used_at is null and revoked_at is null;
   end if;
-  return 'joined';
+  return jsonb_build_object('status', 'joined');
 end;
 $$;
 revoke all on function public.join_diary(uuid) from public, anon;
