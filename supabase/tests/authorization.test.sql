@@ -92,6 +92,7 @@ select set_config('request.jwt.claims','{"sub":"10000000-0000-0000-0000-00000000
 select is((select count(*) from public.diaries),0::bigint,'former member cannot read diary');
 select is((select count(*) from public.drafts),0::bigint,'former member cannot read old draft');
 select is(public.join_diary('60000000-0000-0000-0000-000000000001')->>'status','former_member','former member cannot rejoin using a valid invite');
+select is(public.join_diary('60000000-0000-0000-0000-000000000005'),'{"status":"former_member"}'::jsonb,'capacity-revoked invite does not reveal diary name to former member');
 select is((select count(*) from storage.objects where bucket_id='diary-photos'),0::bigint,'former member cannot download photos');
 select throws_ok($$insert into public.comments (page_id,diary_id,author_id,body) values ('30000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000004','no')$$,'42501',null,'former member cannot write comment');
 
@@ -100,6 +101,7 @@ select set_config('request.jwt.claims','{"sub":"10000000-0000-0000-0000-00000000
 select is((select count(*) from public.diaries),0::bigint,'blocked user cannot read diary');
 select is((select count(*) from storage.objects where bucket_id='diary-photos'),0::bigint,'blocked user cannot read photos');
 select is(public.join_diary('60000000-0000-0000-0000-000000000001')->>'status','blocked','blocked user cannot join');
+select is(public.join_diary('60000000-0000-0000-0000-000000000005'),'{"status":"blocked"}'::jsonb,'capacity-revoked invite does not reveal diary name to blocked user');
 select throws_ok($$insert into public.drafts (diary_id,author_id) values ('20000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000005')$$,'42501',null,'blocked user cannot write draft');
 
 reset role;

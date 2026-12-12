@@ -144,14 +144,14 @@ begin
      or not exists (select 1 from public.diary_members where diary_id = v_diary and user_id = v_invite.issuer_id and left_at is null)
      or exists (select 1 from public.blocks where diary_id = v_diary and blocked_id = v_invite.issuer_id)
   then return jsonb_build_object('status', 'invalid'); end if;
+  if v_invite.revoked_at is not null and v_invite.revocation_reason <> 'full' then return jsonb_build_object('status', 'invalid'); end if;
+  if exists (select 1 from public.blocks where diary_id = v_diary and blocked_id = v_user) then return jsonb_build_object('status', 'blocked'); end if;
+  -- Until exit cleanup and invite revocation exist, old members must not regain access.
+  if exists (select 1 from public.diary_members where diary_id = v_diary and user_id = v_user and left_at is not null) then return jsonb_build_object('status', 'former_member'); end if;
   if v_invite.revocation_reason = 'full' then
     return jsonb_build_object('status', 'full', 'diary_name', v_title);
   end if;
-  if v_invite.revoked_at is not null then return jsonb_build_object('status', 'invalid'); end if;
-  if exists (select 1 from public.blocks where diary_id = v_diary and blocked_id = v_user) then return jsonb_build_object('status', 'blocked'); end if;
   if exists (select 1 from public.diary_members where diary_id = v_diary and user_id = v_user and left_at is null) then return jsonb_build_object('status', 'already_member'); end if;
-  -- Until exit cleanup and invite revocation exist, old members must not regain access.
-  if exists (select 1 from public.diary_members where diary_id = v_diary and user_id = v_user) then return jsonb_build_object('status', 'former_member'); end if;
   select count(*) into v_count from public.diary_members where diary_id = v_diary and left_at is null;
   if v_count >= 10 then return jsonb_build_object('status', 'full', 'diary_name', v_title); end if;
   insert into public.diary_members (diary_id, user_id, joined_at, left_at)
