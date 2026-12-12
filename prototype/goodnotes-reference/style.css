@@ -763,7 +763,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
   border-radius:12px;
   background:#fff4e6;
   border:.5px solid rgba(0,0,0,.05);
-  color:var(--accent); font-size:12px; font-weight:800;
+  color:var(--accent-text); font-size:12px; font-weight:800;
   display:grid; place-items:center;
   box-shadow: 0 2px 5px rgba(130,88,55,.12);
 }
@@ -1569,6 +1569,46 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .placed-field.moving{ touch-action:none; cursor:grab; border-color:transparent; }
 .placed-field.moving:active{ cursor:grabbing; }
 .placed-field.moving.selected-piece{ border:1px dashed var(--accent-text); }
+
+/* フェーズ1の操作例：明示した不透明背景上に文字を配置する。 */
+.phase-heading{ margin:28px 0 8px; font-size:17px; color:var(--ink-strong); }
+.phase-hint{ margin:10px 0; padding:3px 5px; border-radius:5px; background:#fff; font-size:12.5px; line-height:1.7; color:var(--ink-strong); }
+.phase-order-list{ border:1px solid #d7d7d7; border-radius:14px; background:#fff; overflow:hidden; }
+.phase-order-item{ display:flex; align-items:center; gap:8px; min-height:54px; padding:6px 10px; border-bottom:1px solid #e4e4e4; color:var(--ink-strong); font-size:14px; }
+.phase-order-item:last-child{ border-bottom:0; }
+.phase-order-item.locked{ background:#ececec; color:#45454e; }
+.phase-order-name{ flex:1; min-width:0; }
+.phase-handle{ width:30px; text-align:center; font-size:18px; touch-action:none; cursor:grab; }
+.phase-order-item button{ min-width:40px; min-height:40px; border-radius:9px; background:#f3f3f3; color:#3d3d48; font-size:19px; }
+.phase-order-item button:disabled{ opacity:1; background:#ececec; color:#55555e; }
+.phase-badge{ display:inline-block; padding:3px 6px; border-radius:8px; background:#e7eef3; color:#304b5b; font-size:11px; font-weight:700; }
+.phase-save,.phase-button{ margin-top:20px; }
+.phase-reactions{ display:flex; flex-wrap:nowrap; gap:3px; padding:3px 0 12px; max-width:100%; }
+.phase-reaction{ flex:1 1 0; min-width:0; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:2px; min-height:62px; padding:4px 2px; background:#fff; color:#3d3d48; border:1px solid #c9c9cc; font-size:11px; touch-action:pan-x; }
+.phase-extra-reactions{ flex:0 1 auto; min-width:0; max-width:20%; display:flex; gap:3px; overflow-x:auto; }
+.phase-extra-reactions .phase-reaction{ flex:0 0 44px; }
+.phase-reaction.phase-add{ flex:0 0 36px; }
+.phase-reaction.selected{ background:#f6e0d2; color:#3d3d48; border:2px solid #7f4b37; }
+.reaction-stamp{ width:23px; height:23px; fill:#f5e1d2; stroke:#704532; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.reaction-label{ flex-basis:100%; text-align:center; font-size:10px; font-weight:700; white-space:nowrap; }
+.emoji-picker{ display:flex; gap:8px; padding:10px; background:#fff; border-radius:12px; }
+.emoji-picker button{ min-width:46px; min-height:46px; font-size:24px; }
+.phase-overlay{ position:fixed; inset:0; z-index:30; display:flex; align-items:flex-end; justify-content:center; background:rgba(0,0,0,.4); }
+.phase-sheet{ width:min(100%,480px); padding:24px; background:#fff; color:#3d3d48; border-radius:20px 20px 0 0; }
+.phase-sheet h2{ font-size:17px; }.phase-sheet p{ margin:20px 0; }
+.phase-count{ display:flex; align-items:center; justify-content:space-between; padding:12px; background:#fff; border-radius:12px; color:#3d3d48; font-size:14px; }
+.phase-count select{ min-height:44px; padding:4px 10px; color:#3d3d48; background:#fff; border:1px solid #777; border-radius:8px; }
+.phase-link,.phase-notification{ margin:16px 0; padding:14px; border:1px solid #d7d7d7; border-radius:14px; background:#fff; color:#3d3d48; font-size:13px; }
+.phase-link p,.phase-notification p{ margin:10px 0; }
+.phase-link .link-box{ margin:0; overflow-wrap:anywhere; }
+.phase-link .link-box{ background:#fff; color:var(--ink-strong); }
+.phase-link .text-action,.phase-notification .text-action,.text-action.phase-button{ background:#fff; color:var(--accent-text); }
+.phase-count ~ .primary:disabled{ opacity:1; background:#ececec; color:#55555e; }
+.phase-sheet .secondary,.confirm-dialog .secondary{ background:#fff; color:#3d3d48; }
+.feedback{ background:#fff; color:#55555e; }
+.phase-member{ padding:15px; background:#fff; color:#3d3d48; border-bottom:1px solid #ddd; }
+.phase-full{ display:grid; align-content:center; justify-items:center; height:100%; padding:24px; background:#fff; color:#3d3d48; text-align:center; }
+.phase-full h1{ font-size:22px; }.phase-full p{ font-size:14px; }
 .placed-field.moving:not(.selected-piece) .move-handle{ display:none; }
 .delete-piece{ width:36px; height:36px; }
 .drawing-image{ position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; }
