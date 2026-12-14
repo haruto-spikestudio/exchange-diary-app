@@ -16,6 +16,20 @@ class PrivateTerminal(io.StringIO):
         return True
 
 
+def assert_fixture(db, state, user_id, sentinel, expected):
+    # Check the exact fixture IDs, including the additional relationship used
+    # to provoke refusal. A successful command alone does not prove deletion.
+    query = """select json_build_object(
+      'user', (select count(*) from auth.users where id='%s'),
+      'diary', (select count(*) from public.diaries where id='%s'),
+      'membership', (select count(*) from public.diary_members where diary_id='%s' and user_id='%s'),
+      'extra_membership', (select count(*) from public.diary_members where diary_id='%s' and user_id='%s')
+    );""" % (user_id, state['diary'], state['diary'], user_id, sentinel, user_id)
+    observed = json.loads(preview.database(db, query))
+    if observed != expected:
+        raise RuntimeError('Fixture records did not match the expected lifecycle state.')
+
+
 def main():
     if os.environ.get('CI') != 'true' or os.environ.get('PREVIEW_CI_INTEGRATION') != '1':
         raise RuntimeError('This test requires the disposable CI stack.')
@@ -31,6 +45,8 @@ def main():
         with contextlib.redirect_stdout(output):
             preview.create()
         state = preview.validate(json.loads(preview.STATE.read_text()))
+        user_id = str(uuid.UUID(preview.database(db, "select id from auth.users where email='%s';" %
+                                                preview.email_for(state)).strip()))
         password = next(line.split(': ', 1)[1] for line in output.getvalue().splitlines()
                         if line.startswith('パスワード: '))
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -64,11 +80,15 @@ def main():
             raise RuntimeError('Cleanup accepted an unrelated membership.')
         if not preview.STATE.exists():
             raise RuntimeError('Failed cleanup lost the recovery state.')
+        assert_fixture(db, state, user_id, sentinel,
+                       {'user': 1, 'diary': 1, 'membership': 1, 'extra_membership': 1})
         preview.database(db, "delete from public.diary_members where diary_id='%s' and user_id=(select id from auth.users where email='%s');" %
                          (sentinel, preview.email_for(state)))
         extra_membership = False
         preview.cleanup()
         preview.cleanup()
+        assert_fixture(db, state, user_id, sentinel,
+                       {'user': 0, 'diary': 0, 'membership': 0, 'extra_membership': 0})
         count = preview.database(db, "select count(*) from public.diaries where id='%s';" % sentinel).strip()
         if count != '1':
             raise RuntimeError('Unrelated diary was modified.')

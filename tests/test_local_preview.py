@@ -9,6 +9,7 @@ import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import local_preview as preview
+import test_local_preview_integration as integration
 real_environment = preview.environment
 real_signup = preview.signup
 
@@ -141,6 +142,20 @@ class PreviewTests(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     real_environment()
         self.assertEqual(command.call_count, 2)
+
+    def test_integration_checks_all_fixture_rows(self):
+        state = {'diary': str(uuid.uuid4())}
+        user_id, sentinel = str(uuid.uuid4()), str(uuid.uuid4())
+        expected = {'user': 1, 'diary': 1, 'membership': 1, 'extra_membership': 1}
+        preview.database.return_value = json.dumps(expected)
+        integration.assert_fixture('db', state, user_id, sentinel, expected)
+        sql = preview.database.call_args.args[1]
+        self.assertIn(user_id, sql)
+        self.assertIn(state['diary'], sql)
+        self.assertIn(sentinel, sql)
+        preview.database.return_value = json.dumps(dict(expected, membership=0))
+        with self.assertRaises(RuntimeError):
+            integration.assert_fixture('db', state, user_id, sentinel, expected)
 
 
 if __name__ == '__main__':
