@@ -4,6 +4,9 @@
 !.env.example
 *.pem
 *.key
+.local-preview.json
+.local-preview.lock
+.local-preview-*.tmp
 
 # Flutter and Dart generated files
 .dart_tool/

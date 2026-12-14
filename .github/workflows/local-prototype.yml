@@ -33,6 +33,8 @@ jobs:
         run: |
           flutter analyze
           flutter test
+      - name: Test preview fixture boundaries
+        run: python3 -m unittest discover -s tests -v
       - name: Start local Supabase
         run: |
           python3 -c 'from pathlib import Path; import re; p=Path("supabase/config.jsonc"); s=p.read_text().replace("seabiscuit", "diary_issue11_retry"); s=re.sub(r"\b543(\d\d)\b", lambda m: "564"+m.group(1), s); p.write_text(s.replace("8083", "5683"))'
@@ -54,5 +56,9 @@ jobs:
         run: python3 scripts/test_draft_open_race.py
       - name: Test Storage API and Flutter connection
         run: python3 scripts/test_local_api.py
+      - name: Test preview fixture lifecycle on disposable stack
+        env:
+          PREVIEW_CI_INTEGRATION: '1'
+        run: python3 scripts/test_local_preview_integration.py
       - name: Test photo deletion and retry
         run: python3 scripts/test_photo_deletion.py
