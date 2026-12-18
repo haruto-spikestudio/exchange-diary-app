@@ -242,37 +242,15 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
   font-size:10.5px; letter-spacing:.16em; color:var(--muted-warm);
   text-transform:uppercase; margin:0 0 10px; font-weight:800;
 }
-.page-title, .heading-row h1{
+.page-title{
   font-size:28px; letter-spacing:-.018em; line-height:1.22;
   margin:0; font-weight:800; color:var(--ink-strong);
 }
 .subtle{ color:var(--muted); }
-.heading-row{ display:flex; align-items:end; justify-content:space-between; gap:12px; }
-.heading-row p{ font-size:13px; color:var(--muted); margin:10px 0 0; line-height:1.6; }
-
 /* ---- ライブラリ画面 ---- */
 .library-top{ padding:0 10px; }
 .library-top strong{ font-size:14px; letter-spacing:.02em; color:#5b4a37; text-align:left; }
 .library-content{ padding:14px 22px 120px; }
-.library-content .heading-row{
-  padding:22px 22px;
-  border-radius: var(--radius-xl);
-  background:
-    radial-gradient(400px 120px at 90% 10%, #fde4d2 0%, transparent 70%),
-    linear-gradient(135deg,#f6f3ec 0%, #eef1ee 55%, #e8eae8 100%);
-  border:1px solid rgba(255,255,255,.7);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.85),
-    inset 0 0 0 .5px rgba(255,255,255,.4),
-    0 14px 34px rgba(60,55,50,.12);
-  position:relative; overflow:hidden;
-}
-.library-content .heading-row::after{
-  content:"✦ ♡ ✦";
-  position:absolute; right:20px; top:20px;
-  color: var(--accent); font-size:18px; letter-spacing:.14em;
-  transform:rotate(-6deg); opacity:.55;
-}
 .search-box{
   position: relative;
   isolation: isolate;
@@ -850,15 +828,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
   color:#5e4e3a; font-size:10px; font-weight:800;
 }
 
-.editor-subbar{
-  display:flex; align-items:center; justify-content:space-between;
-  margin:8px 10px 0; padding:0 14px; min-height:40px; border-radius:14px;
-  color:#58585e; font-size:11px;
-}
-.editor-subbar button{
-  min-height:40px; color:var(--accent-text); font-weight:700; font-size:11px; white-space:nowrap;
-}
-
 /* ---- ページ（紙） ---- */
 .editor-scroll{
   background:
@@ -1195,7 +1164,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 
 /* デザインレビューを踏まえた調整 */
 .app{ min-height:0; }
-.library-content .heading-row::after{ content:"✧"; top:24px; right:24px; font-size:17px; opacity:.4; }
 .library-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 17px; }
 .book-name{ font-size:15.5px; }
 .book-meta{ font-size:11.5px; color:#6b5948; }
@@ -1216,11 +1184,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .primary.quiet{ background:linear-gradient(180deg,#f7e8dc,#eed6c3); color: var(--accent-text); box-shadow:0 2px 6px rgba(190,160,135,.14),inset 0 1px 0 rgba(255,255,255,.7); }
 .primary:active{ filter:brightness(.99); }
 .deco-panel{ padding-top:4px; }
-.deco-panel.collapsed{ padding-bottom:4px; }
 .panel-toggle{ touch-action:pan-x; min-height:34px; width:100%; color:#70452e; font-size:12px; font-weight:700; text-align:center; }
 .panel-toggle:focus-visible{ outline-offset:-2px; }
 .ink-choice.active{ position:relative; }
-.ink-choice.active::after{ content:"✓"; position:absolute; inset:0; display:grid; place-items:center; color:white; font-size:15px; font-weight:900; text-shadow:0 1px 3px #000,0 0 2px #000; }
 .placed-preview.text-field{ border:1px solid rgba(60,42,20,.14); }
 .stamp-field.ribbon,.stamp-option.ribbon{ color:#a8694e; background:#fdeedd; border-color:#e9c4a7; }
 .stamp-field.ribbon-green,.stamp-option.ribbon-green{ color:#5a7f66; background:#eaf2e4; border-color:#bcd2b4; border-radius:6px; }
@@ -1231,12 +1197,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 /* レビュー後の調整：紙面と操作領域を分ける */
 .editor-tools{ position:relative; flex:none; z-index:5; }
 .editor-tools .toolbar{ margin-bottom:8px; }
-.editor-tools .deco-panel, .editor-tools .editor-subbar{
+.editor-tools .deco-panel{
   position:absolute; top:100%; left:0; right:0; margin:0 10px;
   box-shadow:var(--shadow-warm-lg); background-color:rgba(255,253,246,.95);
 }
-.editor-tools .deco-panel.collapsed{ left:auto; right:0; width:auto; padding:0 10px; }
-.editor-tools .deco-panel.collapsed .panel-toggle{ min-height:40px; }
 .editor-workspace{ padding-bottom:24px; }
 .editor-workspace .page-sheet{ margin-top:36px; }
 .editor-action{ margin:18px 0 0; }
@@ -1250,7 +1214,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .ink-choice::before{ content:""; position:absolute; inset:10px; border-radius:50%; background:var(--ink); border:2px solid #fff; box-shadow:0 0 0 1px #6b625b; }
 .ink-choice.active{ box-shadow:none; }
 .ink-choice.active::before{ box-shadow:0 0 0 2px var(--accent-text); }
-.ink-choice.active::after{ font-size:14px; }
 .ink-choice:focus-visible{ outline:3px solid #344d7d; outline-offset:-3px; }
 .placed-field.moving{ overflow:visible; }
 .move-handle{ width:40px; height:40px; top:-20px; }
@@ -1302,14 +1265,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 }
 
 /* ---- Library：hero / 絞り込みのコンパクト化 ---- */
-.library-content .heading-row{
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-lg);
-}
-.library-content .heading-row h1{ font-size: var(--text-xl); }
-.library-content .heading-row p{ font-size: var(--text-sm); margin-top: 6px; color: #68686f; }
-.library-content .heading-row::after{ top: var(--space-4); right: var(--space-4); font-size: 15px; }
-
 /* 絞り込みと表示切替を1行へ統合（下の .library-filter は本棚メタ行に転用） */
 .library-chip-row{
   display:flex; align-items:center; gap: var(--space-2);
@@ -1432,26 +1387,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
   transition: width var(--motion-base), opacity var(--motion-base);
 }
 .deco-panel .panel-toggle:active::before{ width: 54px; opacity: 1; }
-.deco-panel.collapsed .panel-toggle{
-  min-height: 48px;
-  padding: var(--space-4) var(--space-4) var(--space-3);
-  background: linear-gradient(180deg, rgba(255,253,246,.95), rgba(255,253,246,.85));
-  border-radius: 16px 16px 0 0;
-}
-.editor-tools .deco-panel.collapsed{ left: 0; right: 0; width: auto; }
-
 /* ---- Editor のエディタサブバー：グラブハンドル共通化 ---- */
-.editor-subbar{
-  position:relative; padding-top: 14px;
-}
-.editor-subbar::before{
-  content:""; position:absolute; left:50%; top:6px; transform: translateX(-50%);
-  width: 32px; height: 3px; border-radius: 2px;
-  background: linear-gradient(90deg, #d7c5b0, #b59a7f, #d7c5b0);
-  opacity:.55;
-}
-
-
 /* ---- 共通：タップ時 ripple 風の圧 ---- */
 .book-item:active,
 .history:active,
@@ -1475,7 +1411,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .success-mark{ animation: ux-pop .4s cubic-bezier(.3,1.4,.4,1) both; }
 
 /* ---- タイポ 4段スケールの適用 ---- */
-.page-title, .heading-row h1{ font-size: var(--text-hero); }
+.page-title{ font-size: var(--text-hero); }
 .eyebrow{ font-size: var(--eyebrow); color: var(--muted-warm); }
 .section-head h2{ color: var(--muted-warm); font-size: var(--text-sm); }
 .subtle{ color: var(--muted); }
@@ -1489,7 +1425,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .notice.turn{ color: var(--ink-strong); }
 
 /* ---- 編集バー Done ボタンの最低タップ 44px 確保 ---- */
-.editor-subbar button{ min-height: 44px; }
 .panel-toggle{ min-height: 44px; }
 
 /* ---- セクション見出しのリズム統一 ---- */
@@ -1510,7 +1445,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 }
 
 /* ストーリーズのように、紙面上の要素を直接操作する */
-.editor-tools .deco-panel:not(.collapsed){ max-height:min(52vh, 390px); overflow-y:auto; }
+.editor-tools .deco-panel{ max-height:min(52vh, 390px); overflow-y:auto; }
 .stamp-search{ width:100%; min-height:42px; margin:4px 0 10px; padding:0 14px; border:1px solid #e2dbd2; border-radius:14px; background:rgba(255,255,255,.8); }
 .stamp-panel .stamp-options{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; max-height:180px; overflow:auto; }
 .stamp-panel .stamp-option{ width:100%; min-width:0; min-height:64px; }
@@ -1518,8 +1453,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .size-control input{ flex:1; min-width:0; accent-color:var(--accent-text); }
 .size-control output{ min-width:20px; text-align:right; }
 .eraser-controls{ gap:8px; flex-wrap:wrap; padding:5px 12px; }
-.eraser-controls label, .editor-subbar label{ display:flex; align-items:center; gap:5px; white-space:nowrap; }
-.eraser-controls input, .editor-subbar input{ width:72px; accent-color:var(--accent-text); }
+.eraser-controls label{ display:flex; align-items:center; gap:5px; white-space:nowrap; }
+.eraser-controls input{ width:72px; accent-color:var(--accent-text); }
 .font-options{ display:flex; gap:6px; overflow-x:auto; }
 .font-options button{ flex:none; min-height:44px; padding:4px 10px; background:rgba(255,255,255,.8); border:1px solid #e6ded5; border-radius:12px; font-size:12px; }
 .font-options button.active{ border-color:var(--accent-text); background:#fae8dd; color:var(--accent-text); }
@@ -1579,7 +1514,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 /* 2026-12-18: 操作面は静かに、色と素材は日記の中に。 */
 :root{ --text-xs:12px; --text-sm:13px; --text-md:15px; --text-lg:17px; --text-xl:22px; --text-hero:28px; --eyebrow:12px; --surface:#fff; --surface-strong:#fff; }
 body,.app{ background:#f0f0ee; }
-*:not(.topbar):not(.toolbar):not(.deco-panel):not(.editor-subbar):not(.bottom-action):not(.phase-sheet):not(.confirm-dialog){ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+*:not(.topbar):not(.toolbar):not(.deco-panel):not(.bottom-action):not(.phase-sheet):not(.confirm-dialog){ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
 .glass::before,.glass-thin::before,.glass-thick::before{ background:none; }
 .glass,.glass-thin,.glass-thick{ box-shadow:0 2px 8px rgba(40,40,48,.08); }
 .glass-thick,.glass-thin,.search-box,.filter-chip,.view-option,.secondary,.reaction,.history,.type-option{ background:#fff; border:1px solid #d4d4d6; }
@@ -1587,14 +1522,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 button{ min-width:44px; min-height:44px; }
 
 .tool,.stamp-tabs button{ font-size:12px; }
-.deco-panel-title,.pen-choice,.editor-subbar,.editor-subbar button{ font-size:13px; }
+.deco-panel-title,.pen-choice{ font-size:13px; }
 .tool{ min-width:50px; }
 .toolbar{ overflow-x:auto; justify-content:flex-start; height:68px; }
 .tool.active,.pen-choice.active,.stamp-tabs button.active,.filter-chip.selected,.view-option.active,.phase-reaction.selected{ background:#e7e7e9; color:#303038; border:2px solid #4a4a52; box-shadow:none; }
 .tool.active::after{ background:#4a4a52; }
 .ink-choice::before{ inset:8px; border:0; box-shadow:0 0 0 1px #555; }
 .ink-choice.active::before{ box-shadow:0 0 0 3px #344d7d; }
-.ink-choice.active::after{ color:#fff; text-shadow:0 0 3px #000; }
 .move-handle,.delete-piece{ width:44px; height:44px; }
 .phase-order-item button{ min-width:44px; min-height:44px; }
 .phase-hint{ background:transparent; padding:0; color:#55555e; }
@@ -1611,17 +1545,15 @@ button{ min-width:44px; min-height:44px; }
 .editor-next{ padding:0 10px; color:#573f33; font-size:15px; font-weight:700; white-space:nowrap; }
 .app[data-screen="editor"] .editor-workspace{ order:1; min-height:0; padding-bottom:24px; }
 .app[data-screen="editor"] .editor-tools{ order:2; }
-.editor-tools .deco-panel,.editor-tools .editor-subbar{ top:auto; bottom:100%; max-height:min(55vh,420px); overflow:auto; background-color:rgba(250,250,249,.96); }
-.editor-tools .deco-panel.collapsed{ left:auto; right:0; width:auto; }
+.editor-tools .deco-panel{ top:auto; bottom:100%; max-height:min(55vh,420px); overflow:auto; background-color:rgba(250,250,249,.96); }
 .editor-workspace .page-sheet{ margin-top:0; }
 
 /* 縮小されたテンプレート見本の中身は装飾。 */
 .type-paper,.type-paper b{font-size:8px;}
 /* 状態と操作をニュートラルにそろえる。 */
-.library-content .heading-row{ background:#fff; border:1px solid #d4d4d6; box-shadow:none; }
 .warning{ background:#f8f8f7; border:1px solid #d4d4d6; color:#45454e; box-shadow:none; }
 .notice:not(.turn) .tag{ background:#e7e7e9; color:#3d3d48; }
-.text-action,.editor-next,.editor-subbar button,.undo-link{ color:#45454e; }
+.text-action,.editor-next,.undo-link{ color:#45454e; }
 .ink-choice::before{ inset:8px; border:2px solid #fff; }
 .ink-choice.active::before{ box-shadow:0 0 0 3px #344d7d; }
 .page-sheet.kraft-paper .placed-label,.page-sheet.kraft-paper .placed-field label,.page-sheet.kraft-paper h3{ color:#3a2a13; }
@@ -1650,7 +1582,7 @@ button{ min-width:44px; min-height:44px; }
 .history{ padding:12px; }
 .reaction,.secondary{ box-shadow:0 1px 3px rgba(40,40,48,.08); }
 .phase-handle{ width:44px; min-width:44px; height:44px; display:grid; place-items:center; }
-.size-control input[type="range"],.editor-subbar input[type="range"]{ min-height:44px; min-width:0; }
+.deco-panel input[type="range"]{ min-height:44px; min-width:0; }
 .primary:not(.quiet){ background:#f6d4bf; box-shadow:none; }
 .notice.turn{ background:#f9e7dc; box-shadow:none; }
 .notice.turn::before{ background:#c78263; }
@@ -1683,3 +1615,39 @@ button{ min-width:44px; min-height:44px; }
 .mini-cover.blue{ background:linear-gradient(145deg,#c3dfe7 0 53%,#bbd8bd 53%); }
 .mini-cover.lav{ background:linear-gradient(145deg,#d4c6e2 0 53%,#f0df9f 53%); }
 .book-meta{ color:#6b5e50; }
+
+/* Issue #26: 一覧の見出しと参加画面を整理する。 */
+.library-top strong{ font-size:28px; color:var(--ink-strong); }
+.library-content{ padding-top:12px; }
+.join-hero{ margin-top:12px; }
+.join-action{ margin-top:28px; }
+.joined-description{ font-size:15px; line-height:1.8; }
+.joined-divider{ border:0; border-top:1px solid var(--line); }
+.joined-next{ font-size:15px; color:var(--muted); }
+.joined-action{ margin-top:25px; }
+.phase-badge{ font-size:12px; }
+.phase-order-item button .icon{ display:block; margin:auto; }
+body,.app,.editor-scroll{ background:#f0f0ee; }
+.dot{ background:#55555e; }
+.notice:not(.turn){ background:#f8f8f7; }
+.notice:not(.turn) .tag{ background:#e7e7e9; }
+.filter-chip.selected,.view-option.active,.tool.active,.pen-choice.active,.stamp-tabs button.active,.phase-reaction.selected{ background:#e7e7e9; }
+.panel-toggle{ min-height:44px; color:#45454e; }
+.deco-panel .panel-toggle::before{ background:#77777e; }
+.phase-reaction{ font-size:12px; }
+.join-hero h1{ font-size:22px; line-height:1.35; }
+.undo-link{ font-size:12px; }
+.phase-link .text-action,.phase-notification .text-action,.text-action.phase-button,.phase-full-return{ color:#45454e; }
+
+/* Issue #26: 操作領域と案内。 */
+.deco-panel input[type="range"]{min-height:44px;min-width:44px;}
+.eraser-controls label,.select-controls label{display:flex;align-items:center;gap:10px;min-height:44px;}
+.eraser-controls input,.select-controls input{width:160px;max-width:100%;accent-color:var(--accent-text);}
+.select-controls p{margin:8px 0;color:var(--ink-soft);font-size:13px;}
+.select-controls button[data-action="add-text"]{display:inline-flex;align-items:center;gap:6px;padding:0 14px;background:#fff;border:1px solid #8b8b91;border-radius:10px;}
+.ink-choice .icon{position:relative;z-index:1;width:17px;height:17px;stroke:white;stroke-width:3;filter:drop-shadow(0 0 2px #000);pointer-events:none;}
+.placed-field textarea::placeholder{color:#666;opacity:1;}
+.order-row .arrow{color:#66666e;}
+.reaction-intro{display:flex;align-items:center;gap:8px;color:#45454e;font-size:13px;line-height:1.6;margin:8px 0;}
+.reaction-intro span{flex:1;}
+.reaction-intro button{display:grid;place-items:center;border-radius:8px;color:#45454e;}
