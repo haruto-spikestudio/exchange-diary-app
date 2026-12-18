@@ -26,7 +26,7 @@ Chrome で <http://127.0.0.1:8765/> を開きます。ポートが使用中の�
 
 プリクラのデコレーションを参考に、遊び心を残しつつ、ブルー・グリーン・オレンジなども使ったカジュアルな配色に調整した。色や素材は採用確定ではない。
 
-トップバー・下部ナビ・ツールバー・パネル・カード類の「Liquid Glass」表現は、Flutter 本実装では pub.dev の [`liquid_glass_widgets`](https://pub.dev/packages/liquid_glass_widgets) と [`liquid_glass_easy`](https://pub.dev/packages/liquid_glass_easy) を基盤に組む前提。Web プロトタイプでは CSS の `backdrop-filter`、上縁のスペキュラ、淡い色収差、深めの投影を重ねて雰囲気を再現している。詳細は [技術構成の提案](../../docs/technology.md)を参照。
+バー・ツールバー・シートの「Liquid Glass」表現は、Flutter 本実装では pub.dev の [`liquid_glass_widgets`](https://pub.dev/packages/liquid_glass_widgets) と [`liquid_glass_easy`](https://pub.dev/packages/liquid_glass_easy) を基盤に組む前提。Web プロトタイプでは CSS の `backdrop-filter` で雰囲気を再現し、カードやボタンなどは不透明な面にしている。詳細は [技術構成の提案](../../docs/technology.md)を参照。
 
 [Mobbin の Goodnotes](https://mobbin.com/apps/goodnotes-ios-3fe1cf71-b957-422e-87fd-1b5d04fa6649/93cd5331-75ba-5932-a1cd-414fc20bd928/screens)、[Apple Notes](https://mobbin.com/apps/apple-notes-ios-201a63f1-7499-4ebe-b92d-401605aa41bb/1782dd26-1259-4ebf-b402-384a81685971/screens)、[5 Minute Journal](https://mobbin.com/apps/5-minute-journal-ios-595ba6e4-9f90-4000-ba54-efd4ea1283ff/59e50e27-93e1-47d0-85a6-e6c6736cb8ae/screens)は参考候補。Mobbin の全画面は閲覧できておらず、ログイン等により閲覧できない場合がある。編集ツールの構成は [Goodnotes の公開資料](https://support.goodnotes.com/hc/en-us/articles/13682253498767-Improved-User-Interface)も参考にしている。色や文言、テンプレートは未確定。
 
@@ -59,3 +59,5 @@ Chrome で <http://127.0.0.1:8765/> を開きます。ポートが使用中の�
 2026-12-13 調整：リアクション、順番、招待の画面をフェーズ1の決定に合わせた。固定リアクションと自由絵文字の追加・取り消し、長押しまたは右クリックによる参加者一覧を試せる。順番は今の周と次の周を別々に並べ替え、画面内に反映できる。招待画面の人数切替は定員の表示例で、参加通知・メンバー欄・タイムラインも仮データ。リンクの残り時間や無効化を含め、操作結果は画面を閉じると消え、実際の共有・通知・永続保存は行わない。
 
 2026-12-13 レビュー対応：担当と順番を各日記帳で共有し、リアクションは日記帳・ページごとに分けた。プッシュ通知の見本には種類だけを表示し、参加者名と招待経路はアプリ内に表示する。満員の表示例から試作の一覧へ戻れる。
+
+2026-12-18 更新：日記帳一覧を入口とし、編集ツールを下に配置。操作と状態を日本語にし、すりガラスはバー・ツールバー・シートに限る。色の正式な値・テーマ数は未確定。
