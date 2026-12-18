@@ -1077,30 +1077,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 
 /* 書き終わり操作バー・ボトムナビ */
 .bottom-action{
-  position:absolute; bottom:0; left:0; right:0;
+  position:absolute; z-index:4; bottom:0; left:0; right:0;
   padding:12px 16px max(15px,env(safe-area-inset-bottom));
 }
-.bottom-nav{
-  position:absolute; bottom:0; left:0; right:0;
-  height:75px;
-  display:flex; justify-content:space-around;
-  padding:6px 10px max(8px,env(safe-area-inset-bottom));
-  border-radius:0;
-}
-.nav-item{
-  min-width:70px; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; gap:3px;
-  color:#90583e; font-size:10px; font-weight:700;
-  transition: color .18s ease-out;
-}
-.nav-item.active{
-  color: #90583e;
-}
-.nav-item.active .icon{
-  filter: drop-shadow(0 1px 2px rgba(199,118,70,.35));
-  stroke-width: 2;
-}
-.nav-item .icon{ width:20px; height:20px; }
 
 /* 招待・閲覧・成功 */
 .invite-card{
@@ -1246,8 +1225,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .stamp-field.ribbon,.stamp-option.ribbon{ color:#a8694e; background:#fdeedd; border-color:#e9c4a7; }
 .stamp-field.ribbon-green,.stamp-option.ribbon-green{ color:#5a7f66; background:#eaf2e4; border-color:#bcd2b4; border-radius:6px; }
 .stamp-field.ribbon-pink,.stamp-option.ribbon-pink{ color:#a56281; background:#fbeef3; border-color:#e3bccf; border-radius:6px; }
-.nav-write{ color: #90583e; }
-.nav-write-icon{ display:grid; place-items:center; width:42px; height:42px; margin-top:-14px; border-radius:50%; background:linear-gradient(180deg,#fde0cc,#f8c6a9); color: var(--accent-text); box-shadow:0 2px 6px rgba(200,160,135,.22), 0 0 0 2.5px rgba(255,255,255,.7); }
 .reaction.unavailable{ border:1px dashed #826f60; opacity:.55; box-shadow:none; cursor:not-allowed; }
 @media (max-width:340px){ .cover-mark b{ font-size:16px; } .list-view .cover-mark{ font-size:6px; } }
 
@@ -1289,7 +1266,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .confirm-dialog h2{ margin:0 0 12px; font-size:20px; }
 .confirm-dialog p{ margin:0 0 20px; font-size:14px; line-height:1.7; color:var(--ink-soft); }
 .confirm-dialog .secondary{ margin-top:10px; width:100%; }
-@media (max-width:340px){ .tool{ font-size:10px; } }
+@media (max-width:340px){ .tool{ font-size:12px; } }
 
 /* ============================================================
    UX pass（nijibox 参考サイト群の推奨パターンを横断適用）
@@ -1474,24 +1451,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
   opacity:.55;
 }
 
-/* ---- Bottom nav：選択インジケータを描く ---- */
-.bottom-nav{ overflow:visible; }
-.nav-item{
-  position:relative;
-  transition: color var(--motion-fast);
-}
-.nav-item .icon{ transition: transform var(--motion-fast); }
-.nav-item.active .icon{ transform: translateY(-1px); }
-.nav-item.active::before{
-  content:""; position:absolute; top:2px; left:50%;
-  width:28px; height:3px; border-radius: 2px;
-  background: var(--accent-deep);
-  box-shadow: 0 1px 4px rgba(159,78,45,.4);
-  transform: translateX(-50%);
-  animation: ux-nav-indicator var(--motion-base) both;
-}
-.nav-write-icon{ transition: transform var(--motion-base), box-shadow var(--motion-base); }
-.nav-write:active .nav-write-icon{ transform: translateY(-2px) scale(.96); box-shadow:0 6px 14px rgba(120,59,33,.3); }
 
 /* ---- 共通：タップ時 ripple 風の圧 ---- */
 .book-item:active,
@@ -1616,3 +1575,111 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 
 .stamp-field{ min-height:calc(42px * var(--stamp-scale, 1)); }
 .stamp-field > span{ transform:scale(var(--stamp-scale, 1)); }
+
+/* 2026-12-18: 操作面は静かに、色と素材は日記の中に。 */
+:root{ --text-xs:12px; --text-sm:13px; --text-md:15px; --text-lg:17px; --text-xl:22px; --text-hero:28px; --eyebrow:12px; --surface:#fff; --surface-strong:#fff; }
+body,.app{ background:#f0f0ee; }
+*:not(.topbar):not(.toolbar):not(.deco-panel):not(.editor-subbar):not(.bottom-action):not(.phase-sheet):not(.confirm-dialog){ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+.glass::before,.glass-thin::before,.glass-thick::before{ background:none; }
+.glass,.glass-thin,.glass-thick{ box-shadow:0 2px 8px rgba(40,40,48,.08); }
+.glass-thick,.glass-thin,.search-box,.filter-chip,.view-option,.secondary,.reaction,.history,.type-option{ background:#fff; border:1px solid #d4d4d6; }
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{ outline:3px solid #344d7d; outline-offset:2px; }
+button{ min-width:44px; min-height:44px; }
+
+.tool,.stamp-tabs button{ font-size:12px; }
+.deco-panel-title,.pen-choice,.editor-subbar,.editor-subbar button{ font-size:13px; }
+.tool{ min-width:50px; }
+.toolbar{ overflow-x:auto; justify-content:flex-start; height:68px; }
+.tool.active,.pen-choice.active,.stamp-tabs button.active,.filter-chip.selected,.view-option.active,.phase-reaction.selected{ background:#e7e7e9; color:#303038; border:2px solid #4a4a52; box-shadow:none; }
+.tool.active::after{ background:#4a4a52; }
+.ink-choice::before{ inset:8px; border:0; box-shadow:0 0 0 1px #555; }
+.ink-choice.active::before{ box-shadow:0 0 0 3px #344d7d; }
+.ink-choice.active::after{ color:#fff; text-shadow:0 0 3px #000; }
+.move-handle,.delete-piece{ width:44px; height:44px; }
+.phase-order-item button{ min-width:44px; min-height:44px; }
+.phase-hint{ background:transparent; padding:0; color:#55555e; }
+.phase-order-list,.phase-count,.phase-link,.phase-notification,.phase-member{ background:#fff; border-color:#d4d4d6; }
+.phase-order-item.locked{ background:#f1f1f1; }
+.phase-badge{ background:#e7e7e9; color:#3d3d48; }
+.phase-reactions{ overflow-x:auto; gap:8px; flex-wrap:nowrap; }
+.phase-reaction{ flex:0 0 76px; min-width:76px; min-height:64px; padding:6px; gap:4px; }
+.phase-reaction.phase-add{ flex:0 0 48px; min-width:48px; min-height:64px; }
+.phase-reaction .reaction-label{ font-size:12px; flex-basis:100%; }
+.placed-preview.text-field{ background:transparent; border:0; }
+.placed-field label,.placed-label,.read-sheet h3{ color:#604a32; }
+.cover.lav .cover-mark{ color:#37313e; }
+.editor-next{ padding:0 10px; color:#573f33; font-size:15px; font-weight:700; white-space:nowrap; }
+.app[data-screen="editor"] .editor-workspace{ order:1; min-height:0; padding-bottom:24px; }
+.app[data-screen="editor"] .editor-tools{ order:2; }
+.editor-tools .deco-panel,.editor-tools .editor-subbar{ top:auto; bottom:100%; max-height:min(55vh,420px); overflow:auto; background-color:rgba(250,250,249,.96); }
+.editor-tools .deco-panel.collapsed{ left:auto; right:0; width:auto; }
+.editor-workspace .page-sheet{ margin-top:0; }
+
+/* 縮小されたテンプレート見本の中身は装飾。 */
+.type-paper,.type-paper b{font-size:8px;}
+/* 状態と操作をニュートラルにそろえる。 */
+.library-content .heading-row{ background:#fff; border:1px solid #d4d4d6; box-shadow:none; }
+.warning{ background:#f8f8f7; border:1px solid #d4d4d6; color:#45454e; box-shadow:none; }
+.notice:not(.turn) .tag{ background:#e7e7e9; color:#3d3d48; }
+.text-action,.editor-next,.editor-subbar button,.undo-link{ color:#45454e; }
+.ink-choice::before{ inset:8px; border:2px solid #fff; }
+.ink-choice.active::before{ box-shadow:0 0 0 3px #344d7d; }
+.page-sheet.kraft-paper .placed-label,.page-sheet.kraft-paper .placed-field label,.page-sheet.kraft-paper h3{ color:#3a2a13; }
+.order-row{ background:#fff; border:1px solid #d4d4d6; box-shadow:none; }
+.order-row .avatar:not(.current){ background:#ececee; color:#45454e; box-shadow:none; }
+.font-options button.active{ background:#e7e7e9; color:#303038; border:2px solid #4a4a52; }
+.placed-field.moving.selected-piece{ border:2px solid #344d7d; }
+.primary.quiet{ background:#e7e7e9; color:#303038; box-shadow:none; }
+.cover-badge::before{ animation:none; }
+#app button,#app select{ min-height:44px; min-width:44px; }
+.filter-chip{ flex-shrink:0; }
+/* 指定の文字階層と、飾りの縮小見本を区別する。 */
+.demo-bar{ background:#62636b; color:#fff; font-size:12px; }
+.demo-bar span{ opacity:1; }
+.book-meta,.history small,.tip,.phase-hint,.sample-label,.top-label{ font-size:13px; }
+.phase-order-item,.phase-count,.phase-link,.phase-notification,.read-sheet p,.placed-field textarea,.placed-preview p{ font-size:15px; }
+.placed-field label,.placed-label,.read-sheet h3,.sheet-date{ font-size:13px; }
+.type-option p{ font-size:13px; }
+.tool,.stamp-tabs button{ font-size:12px; white-space:nowrap; }
+.stamp-tabs button{ flex:none; }
+.list-view .cover-mark{ font-size:6px; line-height:1.15; }
+.list-view .cover-mark b{ font-size:8px; }
+.library-chip-row .filter-chips{ mask-image:none; -webkit-mask-image:none; }
+.filter-chip{ padding:8px 10px; font-size:13px; }
+.type-option{ padding:12px; border-radius:14px; }
+.history{ padding:12px; }
+.reaction,.secondary{ box-shadow:0 1px 3px rgba(40,40,48,.08); }
+.phase-handle{ width:44px; min-width:44px; height:44px; display:grid; place-items:center; }
+.size-control input[type="range"],.editor-subbar input[type="range"]{ min-height:44px; min-width:0; }
+.primary:not(.quiet){ background:#f6d4bf; box-shadow:none; }
+.notice.turn{ background:#f9e7dc; box-shadow:none; }
+.notice.turn::before{ background:#c78263; }
+.notice.turn .tag{ background:#f6d4bf; box-shadow:none; }
+.success-mark{ background:#f6d4bf; color:#704532; box-shadow:none; }
+.cover.pink{ background:linear-gradient(145deg,#f3c8c2 0 53%,#f0cc91 53%); }
+.cover.blue{ background:linear-gradient(145deg,#c3dfe7 0 53%,#bbd8bd 53%); }
+.cover.lav{ background:linear-gradient(145deg,#d4c6e2 0 53%,#f0df9f 53%); }
+.type-option[data-template="prompt"] .type-preview{ background:#f0d1bd; }
+.type-option[data-template="blank"] .type-preview{ background:#c4dfe8; }
+.type-option[data-template="schedule"] .type-preview{ background:#c7dfc8; }
+.type-option[data-template="top3"] .type-preview{ background:#efdda2; }
+.type-option[data-template="wishlist"] .type-preview{ background:#b8ddc9; }
+.type-option[data-template="news"] .type-preview{ background:#f2cbb9; }
+.type-option[data-template="profile"] .type-preview{ background:#d8cdeb; }
+.type-option[data-template="trip"] .type-preview{ background:#e9c397; }
+.type-option[data-template="playlist"] .type-preview{ background:#bedce0; }
+.list-view .cover-mark b{ font-size:6px; overflow-wrap:normal; }
+
+/* Issue #23: 検索、手番表示、表紙の見やすさ。 */
+.notice .tag,.cover-badge{ font-size:12px; }
+.list-view .cover-badge{ font-size:0; }
+.cover-badge{ background:#f6d4bf; }
+.search-box,.filter-chip{ box-shadow:0 1px 3px rgba(40,40,48,.08); }
+.search-box input,.stamp-search{ min-height:44px; }
+.success-mark{ background:#e7e7e9; color:#45454e; }
+.order-row .avatar.current{ background:#ececee; color:#45454e; box-shadow:none; }
+.order-row .avatar.current.own-current{ background:#f6d4bf; color:var(--accent-text); }
+.mini-cover.pink{ background:linear-gradient(145deg,#f3c8c2 0 53%,#f0cc91 53%); }
+.mini-cover.blue{ background:linear-gradient(145deg,#c3dfe7 0 53%,#bbd8bd 53%); }
+.mini-cover.lav{ background:linear-gradient(145deg,#d4c6e2 0 53%,#f0df9f 53%); }
+.book-meta{ color:#6b5e50; }
