@@ -264,14 +264,34 @@ function findStampPosition({regions,viewport,obstacles,sizes,target,last}){
    const xs=[left,right,clamp(target.x-size.width/2,left,right)],ys=[top,bottom,clamp(target.y-size.height/2,top,bottom)];
    for(const o of obstacles){xs.push(clamp(o.rect.left-size.width,left,right),clamp(o.rect.right,left,right));ys.push(clamp(o.rect.top-size.height,top,bottom),clamp(o.rect.bottom,top,bottom));}
    if(last){xs.push(clamp(last.left+4,left,right),clamp(last.left-4,left,right));ys.push(clamp(last.top+4,top,bottom),clamp(last.top-4,top,bottom));}
-   for(let i=1;i<=obstacles.length+1;i++){xs.push(clamp(left+i*4,left,right));ys.push(clamp(top+i*4,top,bottom));}
+   for(let i=1;i<=obstacles.length+1;i++){xs.push(clamp(left+i*4,left,right));ys.push(clamp(top+i*4,top,bottom));if(last){xs.push(clamp(last.left+i*2,left,right),clamp(last.left-i*2,left,right));ys.push(clamp(last.top+i*2,top,bottom),clamp(last.top-i*2,top,bottom));}}
    for(const x of xs)for(const y of ys){
+    const duplicate=obstacles.some(o=>o.kind==='stamp' && ((Math.abs(o.actual.left-x)<=1&&Math.abs(o.actual.top-y)<=1)||(Math.abs(o.anchor.x-(x-size.offsetX))<=1&&Math.abs(o.anchor.y-(y-size.offsetY))<=1)));
+    if(duplicate)continue;
     const rect={left:x,top:y,right:x+size.width,bottom:y+size.height};let textOverlap=0,otherOverlap=0;
     for(const o of obstacles){const area=rectArea(intersectRect(rect,o.rect));if(o.kind==='text')textOverlap+=area;else otherOverlap+=area;}
-    const duplicate=obstacles.some(o=>Math.abs(o.rect.left-x)<.5&&Math.abs(o.rect.top-y)<.5);
     const distance=(x+size.width/2-target.x)**2+(y+size.height/2-target.y)**2;
     const c={x,y,size,textOverlap,otherOverlap,duplicate,distance};
     if(!best||c.textOverlap<best.textOverlap-.01||(Math.abs(c.textOverlap-best.textOverlap)<.01&&(Number(c.duplicate)<Number(best.duplicate)||(c.duplicate===best.duplicate&&(c.otherOverlap<best.otherOverlap-.01||(Math.abs(c.otherOverlap-best.otherOverlap)<.01&&c.distance<best.distance))))))best=c;
+   }
+  }
+  // If all edge candidates collide with an existing origin, scan the allowed
+  // area from the last stamp in small steps, including clamped edges.
+  if(!best&&last){
+   for(const region of regions){
+    const left=Math.max(region.left,viewport.left-size.control.left),top=Math.max(region.top,viewport.top-size.control.top);
+    const right=Math.min(region.right-size.width,viewport.right-size.control.right),bottom=Math.min(region.bottom-size.height,viewport.bottom-size.control.bottom);
+    if(right<left||bottom<top)continue;
+    const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+    for(let d=2;d<=Math.max(right-left,bottom-top)+4&&!best;d+=2)for(let dx=-d;dx<=d&&!best;dx+=2)for(let dy=-d;dy<=d;dy+=2){
+     if(Math.abs(dx)!==d&&Math.abs(dy)!==d)continue;
+     const x=clamp(last.left+dx,left,right),y=clamp(last.top+dy,top,bottom);
+     if(obstacles.some(o=>o.kind==='stamp'&&((Math.abs(o.actual.left-x)<=1&&Math.abs(o.actual.top-y)<=1)||(Math.abs(o.anchor.x-(x-size.offsetX))<=1&&Math.abs(o.anchor.y-(y-size.offsetY))<=1))))continue;
+     const rect={left:x,top:y,right:x+size.width,bottom:y+size.height};let textOverlap=0,otherOverlap=0;
+     for(const o of obstacles){const area=rectArea(intersectRect(rect,o.rect));if(o.kind==='text')textOverlap+=area;else otherOverlap+=area;}
+     best={x,y,size,textOverlap,otherOverlap,duplicate:false,distance:dx*dx+dy*dy};break;
+    }
+    if(best)break;
    }
   }
   if(best&&best.textOverlap<.01&&best.otherOverlap<.01&&!best.duplicate)return {...best,overlapped:false};
@@ -284,7 +304,7 @@ function stampPlacement(text,variant,initialWidth){
  const paper=canvas.getBoundingClientRect(),view=intersectRect(scroller.getBoundingClientRect(),{left:0,top:0,right:document.documentElement.clientWidth,bottom:document.documentElement.clientHeight});
  const regions=[intersectRect(paper,view)].filter(r=>rectArea(r)>0);if(!regions.length)return null;
  const pieces=[...app.querySelectorAll('.placed-field')];pieces.forEach(n=>n.classList.add('moving'));
- const obstacles=pieces.map(n=>{const r=n.getBoundingClientRect();return {kind:n.classList.contains('text-field')?'text':'stamp',rect:{left:r.left-.5,top:r.top-.5,right:r.right+.5,bottom:r.bottom+.5}}});pieces.forEach(n=>n.classList.remove('moving'));
+ const obstacles=pieces.map(n=>{const r=n.getBoundingClientRect();return {kind:n.classList.contains('text-field')?'text':'stamp',actual:{left:r.left,top:r.top},anchor:{x:paper.left+parseFloat(n.style.left)*paper.width/100,y:paper.top+parseFloat(n.style.top)*paper.height/100},rect:{left:r.left-.5,top:r.top-.5,right:r.right+.5,bottom:r.bottom+.5}}});pieces.forEach(n=>n.classList.remove('moving'));
  const last=pieces.filter(n=>n.classList.contains('stamp-field')).at(-1)?.getBoundingClientRect();
  const probe=document.createElement('div');probe.className=`placed-field stamp-field moving selected-piece ${variant}`;
  probe.innerHTML='<button class="move-handle"></button><button class="delete-piece"></button><span></span>';probe.querySelector('span').textContent=text;
