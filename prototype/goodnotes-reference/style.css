@@ -1708,3 +1708,8 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 .pen-sample.colorpencil { border-top:4px dashed var(--ink); opacity:.72; }
 /* マーカーは別の描画面で紙や文字に乗算し、通常のインクより下に置く。 */
 .marker-layer,.marker-image { position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; mix-blend-mode:multiply; }
+/* 表示順はデータの層に従い、描画入力は透明な独立面が受ける。 */
+.ink-visual { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.draw { z-index:10000; pointer-events:none; }
+.canvas-wrap.pen-active .draw { z-index:10000; pointer-events:auto; }
+.editor-workspace { position:relative; z-index:0; }

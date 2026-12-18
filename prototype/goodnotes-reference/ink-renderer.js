@@ -67,19 +67,34 @@ function drawStroke(ctx,path,w,h){
  }else {outline(ctx,path,w,h);if(path.pen==='sparkle')noise(ctx,path,w,h,false)}
  ctx.restore();
 }
-function render(ctx,width,height,paths,markerOutput=null){
- const transform=ctx.getTransform(),ratio=Math.max(1,Math.abs(transform.a)||1),markerLayer=makeLayer(width,height,ratio),inkLayer=makeLayer(width,height,ratio);
- for(const path of paths){
-  if(!path.points?.length)continue;
-  if(path.erase){for(const layer of [markerLayer,inkLayer]){layer.ctx.save();layer.ctx.globalCompositeOperation='destination-out';drawStroke(layer.ctx,{...path,color:'#000',alpha:1},width,height);layer.ctx.restore()}continue;}
-  const isMarker=path.version&&(path.pen==='marker'||path.pen==='hi');
-  const scratch=makeLayer(width,height,ratio);drawStroke(scratch.ctx,isMarker?{...path,alpha:1}:path,width,height);
+// The two cached bitmaps contain only completed operations. Active strokes are
+// composed onto the visible canvases and never mutate the cached bitmaps.
+function createCache(width,height,ratio=1){
+ const markers=makeLayer(width,height,ratio),ink=makeLayer(width,height,ratio),scratch=makeLayer(width,height,ratio);
+ function clear(layer){layer.ctx.clearRect(0,0,width,height)}
+ function apply(path,markerCtx,inkCtx){
+  if(!path?.points?.length)return;
+  if(path.erase){for(const ctx of [markerCtx,inkCtx]){ctx.save();ctx.globalCompositeOperation='destination-out';drawStroke(ctx,{...path,color:'#000',alpha:1},width,height);ctx.restore()}return;}
+  const isMarker=path.version&&(path.pen==='marker'||path.pen==='hi');clear(scratch);drawStroke(scratch.ctx,isMarker?{...path,alpha:1}:path,width,height);
   if(path.version&&(path.pen==='pencil'||path.pen==='colorpencil'))noise(scratch.ctx,path,width,height,true);
-  const layer=isMarker?markerLayer:inkLayer;
-  layer.ctx.save();layer.ctx.globalCompositeOperation=isMarker?'multiply':'source-over';layer.ctx.globalAlpha=isMarker?(path.alpha??1):1;layer.ctx.drawImage(scratch.canvas,0,0,width,height);layer.ctx.restore();
+  const target=isMarker?markerCtx:inkCtx;target.save();target.globalCompositeOperation=isMarker?'multiply':'source-over';target.globalAlpha=isMarker?(path.alpha??1):1;target.drawImage(scratch.canvas,0,0,width,height);target.restore();
  }
- if(markerOutput){markerOutput.clearRect(0,0,width,height);markerOutput.drawImage(markerLayer.canvas,0,0,width,height)}
- ctx.clearRect(0,0,width,height);if(!markerOutput)ctx.drawImage(markerLayer.canvas,0,0,width,height);ctx.drawImage(inkLayer.canvas,0,0,width,height);
+ function rebuild(paths){clear(markers);clear(ink);for(const path of paths)apply(path,markers.ctx,ink.ctx)}
+ function commit(path){apply(path,markers.ctx,ink.ctx)}
+ function paint(inkOutput,markerOutput,current=null){
+  markerOutput.clearRect(0,0,width,height);markerOutput.drawImage(markers.canvas,0,0,width,height);
+  inkOutput.clearRect(0,0,width,height);inkOutput.drawImage(ink.canvas,0,0,width,height);
+  if(current)apply(current,markerOutput,inkOutput);
+ }
+ return {rebuild,commit,paint};
 }
-window.InkRenderer={render};
+function render(ctx,width,height,paths,markerOutput=null){
+ const transform=ctx.getTransform(),ratio=Math.max(1,Math.abs(transform.a)||1),cache=createCache(width,height,ratio);
+ cache.rebuild(paths);
+ if(markerOutput){cache.paint(ctx,markerOutput);return;}
+ const temp=makeLayer(width,height,ratio);cache.paint(ctx,temp.ctx);
+ const combined=makeLayer(width,height,ratio);combined.ctx.drawImage(temp.canvas,0,0,width,height);combined.ctx.drawImage(ctx.canvas,0,0,width,height);
+ ctx.clearRect(0,0,width,height);ctx.drawImage(combined.canvas,0,0,width,height);
+}
+window.InkRenderer={render,createCache};
 })();
