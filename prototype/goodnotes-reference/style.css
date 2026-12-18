@@ -1677,7 +1677,8 @@ button{ min-width:44px; min-height:44px; }
 .search-box,.filter-chip{ box-shadow:0 1px 3px rgba(40,40,48,.08); }
 .search-box input,.stamp-search{ min-height:44px; }
 .success-mark{ background:#e7e7e9; color:#45454e; }
-.order-row .avatar.current{ background:#f6d4bf; }
+.order-row .avatar.current{ background:#ececee; color:#45454e; box-shadow:none; }
+.order-row .avatar.current.own-current{ background:#f6d4bf; color:var(--accent-text); }
 .mini-cover.pink{ background:linear-gradient(145deg,#f3c8c2 0 53%,#f0cc91 53%); }
 .mini-cover.blue{ background:linear-gradient(145deg,#c3dfe7 0 53%,#bbd8bd 53%); }
 .mini-cover.lav{ background:linear-gradient(145deg,#d4c6e2 0 53%,#f0df9f 53%); }
