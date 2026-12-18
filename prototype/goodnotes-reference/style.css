@@ -983,7 +983,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
   border-radius:16px; color:#5e4e3a;
   font-size:13px; font-weight:700; letter-spacing:.02em;
   box-shadow: 0 3px 0 #ead6b5;
-  position:relative;
 }
 .stamp-field.balloon::after,.stamp-field.balloon-pink::after{
   content:""; position:absolute; left:14px; bottom:-10px;
