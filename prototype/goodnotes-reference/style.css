@@ -1735,3 +1735,15 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 .placed-field.text-field textarea::placeholder { color:transparent; }
 .placed-field.text-field textarea:focus::placeholder { color:#3a2f24; }
 .placed-field.text-field textarea { overflow:hidden; }
+/* 紙に貼る動きは見た目の内側だけに適用する。 */
+.stamp-field .stamp-art { transition:transform 120ms ease, filter 120ms ease; }
+.stamp-field.stamp-dragging .stamp-art { transform:rotate(var(--stamp-angle, 0deg)) scale(1.025); filter:drop-shadow(0 5px 5px rgba(40,35,30,.24)); }
+.stamp-field.stamp-arriving .stamp-art { animation:stamp-settle 180ms ease-out both; }
+.stamp-field.stamp-settling .stamp-art { animation:stamp-settle 120ms ease-out both; }
+@keyframes stamp-settle { from { transform:rotate(var(--stamp-angle, 0deg)) scale(1.025); filter:drop-shadow(0 5px 5px rgba(40,35,30,.24)); } to { transform:rotate(var(--stamp-angle, 0deg)) scale(1); filter:none; } }
+@media (prefers-reduced-motion:reduce) {
+  .stamp-field .stamp-art { transition:opacity 120ms ease; transition-duration:120ms !important; }
+  .stamp-field.stamp-dragging .stamp-art { transform:rotate(var(--stamp-angle, 0deg)); filter:none; opacity:.85; }
+  .stamp-field.stamp-arriving .stamp-art,.stamp-field.stamp-settling .stamp-art { animation:stamp-fade 120ms ease-out both; animation-duration:120ms !important; }
+  @keyframes stamp-fade { from { opacity:.85; } to { opacity:1; } }
+}
