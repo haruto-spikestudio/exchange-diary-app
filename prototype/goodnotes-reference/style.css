@@ -1747,3 +1747,8 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
   .stamp-field.stamp-arriving .stamp-art,.stamp-field.stamp-settling .stamp-art { animation:stamp-fade 120ms ease-out both; animation-duration:120ms !important; }
   @keyframes stamp-fade { from { opacity:.85; } to { opacity:1; } }
 }
+/* 文字として選ぶモチーフは、紙面と一覧の両方で読める濃さにする。 */
+.stamp-option.heart,.stamp-art.heart { color:#ad3269; }
+.stamp-option.sparkle,.stamp-option.star,.stamp-art.sparkle,.stamp-art.star { color:#98600e; }
+.stamp-option.flower,.stamp-option.outline,.stamp-art.flower,.stamp-art.outline { color:#70549d; }
+.stamp-option.smile,.stamp-art.smile { color:#98520b; }
