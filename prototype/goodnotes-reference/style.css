@@ -1713,3 +1713,25 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 .draw { z-index:10000; pointer-events:none; }
 .canvas-wrap.pen-active .draw { z-index:10000; pointer-events:auto; }
 .editor-workspace { position:relative; z-index:0; }
+/* 紙面の共通欄と、文字の基線に合わせた刷り罫。 */
+.paper-meta { margin:8px 0 0; color:#3a2f24; font-size:13px; font-weight:600; }
+.paper-meta-date,.paper-weather { display:flex; align-items:center; gap:3px; min-height:44px; }
+.paper-meta-date { flex-wrap:wrap; }
+.date-part { display:inline-grid; place-items:center; width:44px; height:44px; flex:0 0 44px; }
+.date-part input { box-sizing:border-box; width:44px; height:44px; padding:0; border:0; border-bottom:1px solid #8b9ca8; border-radius:0; background:transparent; text-align:center; color:#30271e; font-size:15px; appearance:textfield; -moz-appearance:textfield; }
+.date-part input::-webkit-inner-spin-button,.date-part input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+.date-read { font-size:15px; font-weight:400; border-bottom:1px solid #8b9ca8; }
+.paper-recipient { margin-left:auto; overflow-wrap:anywhere; }
+.paper-weather { gap:8px; }
+.weather-choices { display:flex; }
+.weather-choice { display:grid; place-items:center; position:relative; width:44px; min-width:44px; height:44px; min-height:44px; color:#3a2f24; font-size:20px; background:transparent; border:0; }
+.weather-choice.chosen::before { content:""; position:absolute; inset:3px; border:2px solid #344d7d; border-radius:50%; }
+.sheet-title { margin-top:12px; }
+.placed-field.text-field,.placed-preview.text-field,.placed-field.text-field.moving { border:0; background:transparent; border-radius:0; }
+.placed-field.text-field:focus-within,.placed-field.text-field.moving.selected-piece { outline:2px solid #344d7d; outline-offset:1px; }
+.placed-field.text-field label,.placed-label { color:#3a2f24; line-height:16px; margin-bottom:4px; font-size:13px; }
+.placed-field.text-field textarea,.placed-preview.text-field p { --field-line:max(28px,1.5em); display:block; width:100%; box-sizing:border-box; padding:0; margin:0; min-height:calc(var(--field-line)*2); line-height:var(--field-line); color:#3a2f24; background:linear-gradient(to bottom,transparent calc(100% - 4px),#c4d2d9 calc(100% - 4px),#c4d2d9 calc(100% - 3px),transparent calc(100% - 3px)) 0 0/100% var(--field-line) repeat-y; white-space:pre-wrap; overflow-wrap:anywhere; }
+.app[data-screen="preview"] > main.scroll { z-index:0; }
+.placed-field.text-field textarea::placeholder { color:transparent; }
+.placed-field.text-field textarea:focus::placeholder { color:#3a2f24; }
+.placed-field.text-field textarea { overflow:hidden; }
