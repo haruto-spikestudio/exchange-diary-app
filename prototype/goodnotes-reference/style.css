@@ -1077,7 +1077,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 
 /* 書き終わり操作バー・ボトムナビ */
 .bottom-action{
-  position:absolute; bottom:0; left:0; right:0;
+  position:absolute; z-index:4; bottom:0; left:0; right:0;
   padding:12px 16px max(15px,env(safe-area-inset-bottom));
 }
 

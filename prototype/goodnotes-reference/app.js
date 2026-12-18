@@ -97,7 +97,7 @@ const templates={
       {label:'① ほしいもの',text:'',x:3,y:21,w:90},
       {label:'② ほしいもの',text:'',x:3,y:42,w:90},
       {label:'③ ほしいもの',text:'',x:3,y:63,w:90},
-      {kind:'stamp',label:'wishlist',text:'Wish♡',variant:'ribbon',x:68,y:3,w:28},
+      {kind:'stamp',label:'wishlist',text:'Wish♡',variant:'ribbon',x:68,y:3,w:32},
       {kind:'stamp',label:'heart',text:'♥',variant:'heart',x:74,y:82,w:18}
     ]
   },
