@@ -1703,3 +1703,8 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 .stamp-art.tape-black::before { background:#2b2a33; opacity:.9; }
 .stamp-art[class*="tape-"]::after { content:""; position:absolute; inset:0; background:url("paper-fibres.svg") repeat; pointer-events:none; }
 .stamp-art.heart,.stamp-art.star,.stamp-art.flower { background-image:radial-gradient(ellipse at 35% 15%,#ffffff99,transparent 60%); box-shadow:inset 0 -3px 5px #00000014,0 2px 5px #0003; }
+.pen-sample.sparkle { border-top:4px solid var(--ink); box-shadow:0 -2px 2px #fff inset; }
+.pen-sample.pencil { border-top:2px dashed var(--ink); opacity:.8; }
+.pen-sample.colorpencil { border-top:4px dashed var(--ink); opacity:.72; }
+/* マーカーは別の描画面で紙や文字に乗算し、通常のインクより下に置く。 */
+.marker-layer,.marker-image { position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; mix-blend-mode:multiply; }
