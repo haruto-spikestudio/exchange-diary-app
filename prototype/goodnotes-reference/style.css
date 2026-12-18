@@ -1080,27 +1080,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
   position:absolute; bottom:0; left:0; right:0;
   padding:12px 16px max(15px,env(safe-area-inset-bottom));
 }
-.bottom-nav{
-  position:absolute; bottom:0; left:0; right:0;
-  height:75px;
-  display:flex; justify-content:space-around;
-  padding:6px 10px max(8px,env(safe-area-inset-bottom));
-  border-radius:0;
-}
-.nav-item{
-  min-width:70px; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; gap:3px;
-  color:#90583e; font-size:10px; font-weight:700;
-  transition: color .18s ease-out;
-}
-.nav-item.active{
-  color: #90583e;
-}
-.nav-item.active .icon{
-  filter: drop-shadow(0 1px 2px rgba(199,118,70,.35));
-  stroke-width: 2;
-}
-.nav-item .icon{ width:20px; height:20px; }
 
 /* 招待・閲覧・成功 */
 .invite-card{
@@ -1246,8 +1225,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .stamp-field.ribbon,.stamp-option.ribbon{ color:#a8694e; background:#fdeedd; border-color:#e9c4a7; }
 .stamp-field.ribbon-green,.stamp-option.ribbon-green{ color:#5a7f66; background:#eaf2e4; border-color:#bcd2b4; border-radius:6px; }
 .stamp-field.ribbon-pink,.stamp-option.ribbon-pink{ color:#a56281; background:#fbeef3; border-color:#e3bccf; border-radius:6px; }
-.nav-write{ color: #90583e; }
-.nav-write-icon{ display:grid; place-items:center; width:42px; height:42px; margin-top:-14px; border-radius:50%; background:linear-gradient(180deg,#fde0cc,#f8c6a9); color: var(--accent-text); box-shadow:0 2px 6px rgba(200,160,135,.22), 0 0 0 2.5px rgba(255,255,255,.7); }
 .reaction.unavailable{ border:1px dashed #826f60; opacity:.55; box-shadow:none; cursor:not-allowed; }
 @media (max-width:340px){ .cover-mark b{ font-size:16px; } .list-view .cover-mark{ font-size:6px; } }
 
@@ -1289,7 +1266,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .confirm-dialog h2{ margin:0 0 12px; font-size:20px; }
 .confirm-dialog p{ margin:0 0 20px; font-size:14px; line-height:1.7; color:var(--ink-soft); }
 .confirm-dialog .secondary{ margin-top:10px; width:100%; }
-@media (max-width:340px){ .tool{ font-size:10px; } }
+@media (max-width:340px){ .tool{ font-size:12px; } }
 
 /* ============================================================
    UX pass（nijibox 参考サイト群の推奨パターンを横断適用）
@@ -1474,24 +1451,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
   opacity:.55;
 }
 
-/* ---- Bottom nav：選択インジケータを描く ---- */
-.bottom-nav{ overflow:visible; }
-.nav-item{
-  position:relative;
-  transition: color var(--motion-fast);
-}
-.nav-item .icon{ transition: transform var(--motion-fast); }
-.nav-item.active .icon{ transform: translateY(-1px); }
-.nav-item.active::before{
-  content:""; position:absolute; top:2px; left:50%;
-  width:28px; height:3px; border-radius: 2px;
-  background: var(--accent-deep);
-  box-shadow: 0 1px 4px rgba(159,78,45,.4);
-  transform: translateX(-50%);
-  animation: ux-nav-indicator var(--motion-base) both;
-}
-.nav-write-icon{ transition: transform var(--motion-base), box-shadow var(--motion-base); }
-.nav-write:active .nav-write-icon{ transform: translateY(-2px) scale(.96); box-shadow:0 6px 14px rgba(120,59,33,.3); }
 
 /* ---- 共通：タップ時 ripple 風の圧 ---- */
 .book-item:active,
@@ -1710,3 +1669,16 @@ button{ min-width:44px; min-height:44px; }
 .type-option[data-template="trip"] .type-preview{ background:#e9c397; }
 .type-option[data-template="playlist"] .type-preview{ background:#bedce0; }
 .list-view .cover-mark b{ font-size:6px; overflow-wrap:normal; }
+
+/* Issue #23: 検索、手番表示、表紙の見やすさ。 */
+.notice .tag,.cover-badge{ font-size:12px; }
+.list-view .cover-badge{ font-size:0; }
+.cover-badge{ background:#f6d4bf; }
+.search-box,.filter-chip{ box-shadow:0 1px 3px rgba(40,40,48,.08); }
+.search-box input,.stamp-search{ min-height:44px; }
+.success-mark{ background:#e7e7e9; color:#45454e; }
+.order-row .avatar.current{ background:#f6d4bf; }
+.mini-cover.pink{ background:linear-gradient(145deg,#f3c8c2 0 53%,#f0cc91 53%); }
+.mini-cover.blue{ background:linear-gradient(145deg,#c3dfe7 0 53%,#bbd8bd 53%); }
+.mini-cover.lav{ background:linear-gradient(145deg,#d4c6e2 0 53%,#f0df9f 53%); }
+.book-meta{ color:#6b5e50; }
