@@ -1752,3 +1752,18 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 .stamp-option.sparkle,.stamp-option.star,.stamp-art.sparkle,.stamp-art.star { color:#98600e; }
 .stamp-option.flower,.stamp-option.outline,.stamp-art.flower,.stamp-art.outline { color:#70549d; }
 .stamp-option.smile,.stamp-art.smile { color:#98520b; }
+/* テープの染料だけを紙や背後の文字に乗算し、前景の文字は独立して描く。 */
+.tape-underlay { position:absolute; pointer-events:none; mix-blend-mode:multiply; }
+.tape-underlay .stamp-art > span { visibility:hidden; }
+.tape-underlay .stamp-art[class*="tape-"]::before { mix-blend-mode:normal; }
+.stamp-field > .stamp-art[class*="tape-"]::before,.stamp-field > .stamp-art[class*="tape-"]::after { display:none; }
+.tape-underlay .stamp-art { transition:transform 120ms ease,filter 120ms ease; }
+.tape-underlay.stamp-dragging .stamp-art { transform:rotate(var(--stamp-angle,0deg)) scale(1.025); filter:drop-shadow(0 5px 5px rgba(40,35,30,.24)); }
+.tape-underlay.stamp-arriving .stamp-art { animation:stamp-settle 180ms ease-out both; }
+.tape-underlay.stamp-settling .stamp-art { animation:stamp-settle 120ms ease-out both; }
+@media (prefers-reduced-motion:reduce) {
+ .tape-underlay .stamp-art { transition:opacity 120ms ease; transition-duration:120ms !important; }
+ .tape-underlay.stamp-dragging .stamp-art { transform:rotate(var(--stamp-angle,0deg)); filter:none; opacity:.85; }
+ .tape-underlay.stamp-arriving .stamp-art,.tape-underlay.stamp-settling .stamp-art { animation:stamp-fade 120ms ease-out both; animation-duration:120ms !important; }
+}
+.stamp-field > .stamp-art[class*="tape-"]:not(.tape-black) { color:#080604; }
