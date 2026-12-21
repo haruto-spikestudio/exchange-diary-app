@@ -1787,3 +1787,6 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 .type-paper.lined-paper { background-image:repeating-linear-gradient(transparent 0 15px,#c9d8e0 15px 16px); }
 .type-paper.dot-paper { background-image:radial-gradient(#b6c8d3 1px,transparent 1.2px); }
 .sample-option .stamp-art.heart,.sample-option .stamp-art.sparkle,.sample-option .stamp-art.smile,.sample-option .stamp-art.flower,.sample-option .stamp-art.star,.sample-option .stamp-art.outline { width:36px; min-width:0; height:36px; min-height:0; font-size:18px; }
+/* 小さなシールでも移動と削除の44px領域が重ならない。 */
+.stamp-field .delete-piece { left:calc(50% - 45px); top:-16px; }
+.stamp-field .move-handle { right:calc(50% - 45px); top:-16px; }
