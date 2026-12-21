@@ -955,7 +955,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 }
 .stamp-art.heart,.stamp-art.sparkle,.stamp-art.smile,
 .stamp-art.flower,.stamp-art.star,.stamp-art.outline{
-  width:auto; min-width:calc(48px * min(var(--stamp-scale, 1), 1)); min-height:calc(48px * min(var(--stamp-scale, 1), 1));
+  width:100%; min-width:48px; min-height:0; aspect-ratio:1;
   font-size:28px; border-radius:50%;
 }
 .stamp-art.heart{ color:#e35e94; background:#ffe9f0; border-color:#f6b6c9; }
@@ -1007,12 +1007,12 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .stamp-art.tape-black{ background:#2b2a33; color:#fff; }
 /* フレーム：枠として大きく */
 .stamp-art.polaroid{
-  background:#fff; padding:6px 6px calc(24px * min(var(--stamp-scale, 1), 1));
+  background:#fff; padding:6px 6px 24px;
   border:0;
   box-shadow: 0 6px 16px rgba(0,0,0,.15);
   color:#8f7f6c; font-size:11px;
   display:flex; flex-direction:column; justify-content:flex-end;
-  min-height:calc(120px * min(var(--stamp-scale, 1), 1));
+  min-height:120px;
   border-radius:0;
   transform: rotate(-2deg);
 }
@@ -1025,7 +1025,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
   background:#fffce5; border:0; box-shadow:0 3px 8px rgba(0,0,0,.08);
   color:#a37a39; font-size:12px; font-weight:700;
   background-image: linear-gradient(transparent 85%, #efdca3 86%);
-  min-height:calc(80px * min(var(--stamp-scale, 1), 1)); border-radius:2px;
+  min-height:80px; border-radius:2px;
 }
 .stamp-art.ticket{
   background:
@@ -1767,3 +1767,13 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
  .tape-underlay.stamp-arriving .stamp-art,.tape-underlay.stamp-settling .stamp-art { animation:stamp-fade 120ms ease-out both; animation-duration:120ms !important; }
 }
 .stamp-field > .stamp-art[class*="tape-"]:not(.tape-black) { color:#080604; }
+
+/* 本体だけを倍率変更し、外側の操作領域は44pxのまま保つ。 */
+.stamp-art { zoom:var(--stamp-scale, 1); }
+.feedback { box-sizing:border-box; width:max-content; max-width:calc(100% - 20px); white-space:normal; overflow-wrap:anywhere; text-align:center; }
+
+@media (max-height:500px) { .editor-tools .deco-panel { max-height:max(90px,calc(100dvh - 260px)); } }
+
+.app[data-screen="editor"].has-stamp-error .stamp-error { position:relative; flex:none; order:1; left:auto; top:auto; bottom:auto; transform:none; animation:none; width:auto; max-width:calc(100% - 20px); margin:4px 10px; }
+.app[data-screen="editor"].has-stamp-error .editor-workspace { order:2; }
+.app[data-screen="editor"].has-stamp-error .editor-tools { order:3; }
