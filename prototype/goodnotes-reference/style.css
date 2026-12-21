@@ -1777,3 +1777,13 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 .app[data-screen="editor"].has-stamp-error .stamp-error { position:relative; flex:none; order:1; left:auto; top:auto; bottom:auto; transform:none; animation:none; width:auto; max-width:calc(100% - 20px); margin:4px 10px; }
 .app[data-screen="editor"].has-stamp-error .editor-workspace { order:2; }
 .app[data-screen="editor"].has-stamp-error .editor-tools { order:3; }
+
+/* 紙に刷られた行を入力・閲覧で共有する。 */
+.page-sheet.grid-paper { background-size:128px 128px,112px 112px,112px 112px,28px 28px,28px 28px; }
+.page-sheet.grid-paper .text-field textarea,.page-sheet.grid-paper .text-field p,.page-sheet.lined-paper .text-field textarea,.page-sheet.lined-paper .text-field p { background:none; }
+.sample-option { overflow:hidden; padding:4px; background:#fff; }
+.sample-option .stamp-art { max-width:100%; width:100%; min-height:40px; font-size:12px; }
+.type-paper.grid-paper { background-image:linear-gradient(#b7c9d5 1px,transparent 1px),linear-gradient(90deg,#b7c9d5 1px,transparent 1px),linear-gradient(#d9e2e7 1px,transparent 1px),linear-gradient(90deg,#d9e2e7 1px,transparent 1px);background-size:52px 52px,52px 52px,13px 13px,13px 13px; }
+.type-paper.lined-paper { background-image:repeating-linear-gradient(transparent 0 15px,#c9d8e0 15px 16px); }
+.type-paper.dot-paper { background-image:radial-gradient(#b6c8d3 1px,transparent 1.2px); }
+.sample-option .stamp-art.heart,.sample-option .stamp-art.sparkle,.sample-option .stamp-art.smile,.sample-option .stamp-art.flower,.sample-option .stamp-art.star,.sample-option .stamp-art.outline { width:36px; min-width:0; height:36px; min-height:0; font-size:18px; }
