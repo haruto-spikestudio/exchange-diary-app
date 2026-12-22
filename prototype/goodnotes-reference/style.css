@@ -1794,3 +1794,6 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 /* 手書き履歴と消し方の操作 */
 .eraser-controls button,.undo-link { min-height:44px; padding:0 8px; font-size:13px; color:#34343b; }
 .eraser-controls [aria-pressed="true"] { border:2px solid #4a4a52; border-radius:10px; background:#e7e7e9; }
+.layer-picker,.layer-actions { display:flex; gap:6px; overflow-x:auto; padding:4px 0; }
+.layer-picker button,.layer-actions button { flex:none; min-height:44px; padding:4px 10px; border:1px solid #85858b; border-radius:10px; color:#303038; background:#fff; font-size:13px; }
+.layer-picker button[aria-pressed="true"] { border:2px solid #4a4a52; background:#e7e7e9; }
