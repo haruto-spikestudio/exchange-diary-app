@@ -1686,7 +1686,7 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 .stamp-option[class*="tape-"],.stamp-option.polaroid,.stamp-option.memo-card,.stamp-option.ticket { color:#352a22; }
 .stamp-option.tape-black { color:#fff; }
 .placed-field.stamp-field.moving { background:transparent; }
-.stamp-art:not([class*="tape-"]):not(.polaroid):not(.memo-card):not(.ticket) { border:3px solid #fff; }
+.stamp-art:not([class*="tape-"]):not(.polaroid):not(.memo-card):not(.ticket):not(.photo) { border:3px solid #fff; }
 .stamp-art[class*="tape-"],.stamp-art.polaroid,.stamp-art.ticket { transform:rotate(var(--stamp-angle, 0deg)); }
 .stamp-art.balloon,.stamp-art.balloon-pink { background-image:linear-gradient(145deg,rgba(255,255,255,.65),transparent 65%); }
 .stamp-art.memo-card { background-image:linear-gradient(transparent 85%, #efdca3 86%); }
@@ -1790,3 +1790,63 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 /* 小さなシールでも移動と削除の44px領域が重ならない。 */
 .stamp-field .delete-piece { left:calc(50% - 45px); top:-16px; }
 .stamp-field .move-handle { right:calc(50% - 45px); top:-16px; }
+
+/* 手書き履歴と消し方の操作 */
+.eraser-controls button,.undo-link { min-height:44px; padding:0 8px; font-size:13px; color:#34343b; }
+.eraser-controls [aria-pressed="true"] { border:2px solid #4a4a52; border-radius:10px; background:#e7e7e9; }
+.layer-picker,.layer-actions { display:flex; gap:6px; overflow-x:auto; padding:4px 0; }
+.layer-picker button,.layer-actions button { flex:none; min-height:44px; padding:4px 10px; border:1px solid #85858b; border-radius:10px; color:#303038; background:#fff; font-size:13px; }
+.layer-picker button[aria-pressed="true"] { border:2px solid #4a4a52; background:#e7e7e9; }
+.photo-controls p { font-size:13px; line-height:1.5; color:#34343b; }
+.photo-file,.photo-controls label { display:flex; align-items:center; gap:8px; min-height:44px; font-size:13px; }
+.photo-controls input[type=file] { max-width:100%; }
+.photo-controls input[type=range] { flex:1; }
+.photo-actions { display:flex; gap:6px; overflow-x:auto; }
+.photo-actions button,.photo-controls .secondary { flex:none; min-height:44px; padding:5px 10px; border:1px solid #85858b; border-radius:10px; color:#303038; background:#fff; font-size:13px; }
+.photo-actions [aria-pressed=true] { border:2px solid #4a4a52; background:#e7e7e9; }
+.stamp-art.photo { display:block; width:100%; min-height:0; height:auto; padding:0; border:0; border-radius:0; background:#fff; transform:rotate(var(--stamp-angle,0deg)); box-shadow:0 3px 8px #0003; }
+.stamp-art.photo-white { padding:6px; }
+.stamp-art.photo-instant { padding:6px 6px 22px; }
+.photo-crop { aspect-ratio:1; overflow:hidden; position:relative; }
+.photo-crop img { width:100%; height:100%; object-fit:cover; display:block; }
+.photo-preview { max-width:130px; margin:8px auto; }
+.stamp-art.photo:not(:has(.photo-crop)) { aspect-ratio:1; }
+/* 手書きは日付・タイトルや余白も含めた紙全体に重ねる。 */
+.page-sheet > .draw,.page-sheet > .marker-layer,.page-sheet > .ink-visual,.page-sheet > .marker-image,.page-sheet > .drawing-image { position:absolute; inset:0; width:100%; height:100%; }
+.page-sheet.pen-active > .draw { z-index:10000; pointer-events:auto; }
+.page-sheet.placing-text > .draw { z-index:10000; pointer-events:auto; cursor:crosshair; }
+.zoom-controls { display:flex; align-items:center; justify-content:center; gap:8px; color:#303038; font-size:13px; }
+.zoom-controls button { min-width:44px; min-height:44px; border:1px solid #85858b; border-radius:10px; background:#fff; color:#303038; font-size:20px; }
+.zoom-controls span { min-width:48px; text-align:center; }
+.app[data-screen="editor"] .editor-scroll { overflow:auto; }
+.app[data-screen="editor"] .page-sheet { box-sizing:border-box; }
+.resize-handle,.rotate-handle { position:absolute; width:44px; height:44px; border:1px solid #344d7d; border-radius:50%; background:#fff; color:#263c66; font-size:20px; z-index:20; touch-action:none; }
+.resize-handle { right:-40px; bottom:-36px; }
+.rotate-handle { left:-40px; bottom:-36px; }
+.tape-clip { position:relative; width:100%; overflow:visible; }
+.length-handle { position:absolute; right:-44px; top:calc(50% - 22px); width:44px; height:44px; border:1px solid #344d7d; border-radius:50%; background:#fff; color:#263c66; font-size:20px; z-index:20; touch-action:none; }
+.stamp-field > .tape-clip > .stamp-art[class*="tape-"]::before,.stamp-field > .tape-clip > .stamp-art[class*="tape-"]::after { display:none; }
+
+/* 写真の入口と色を他の編集操作にそろえる。 */
+.photo-controls .photo-file { position:relative; display:inline-flex; width:auto; min-height:44px; padding:0 14px; border:1px solid #85858b; border-radius:10px; background:#fff; color:#303038; white-space:nowrap; cursor:pointer; }
+.photo-file input[type=file] { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); }
+.photo-file:focus-within { outline:2px solid #344d7d; outline-offset:2px; }
+.photo-controls input[type=range] { accent-color:#45454e; }
+.eraser-controls [aria-pressed] { border:1px solid #85858b; border-radius:10px; background:#fff; }
+
+/* 操作印は紙面から独立し、倍率に関係なく44pxの対象を保つ。 */
+.selected-piece .move-handle { display:none; }
+.selection-overlay { position:fixed; inset:0; z-index:20000; pointer-events:none; }
+.selection-overlay[hidden] { display:none; }
+.selection-overlay button { position:fixed; right:auto; bottom:auto; width:44px; height:44px; padding:0; border:0; background:transparent; box-shadow:none; pointer-events:auto; color:#263c66; font-size:0; }
+.selection-overlay button::before { content:'↘'; position:absolute; left:9px; top:9px; display:grid; place-items:center; width:26px; height:26px; border:1px solid #344d7d; border-radius:50%; background:#fff; font-size:16px; }
+.selection-overlay .rotate-handle::before { content:'⟳'; }
+.selection-overlay .length-handle::before { content:'↔'; }
+.selection-overlay .combined-handle::before { content:'⤢'; }
+.selection-overlay button[hidden] { display:none; }
+.placed-field.moving.selected-piece { outline-width:calc(2px / var(--paper-zoom,1)); }
+/* 紙から出た装飾は紙の端で切り、操作用オーバーレイは外側に残す。 */
+.page-sheet { overflow:clip; }
+.photo-controls .deco-panel-title { position:sticky; top:0; z-index:3; min-height:44px; background:rgba(250,250,249,.98); }
+.placed-field.stamp-field.moving.selected-piece,.placed-field.text-field.moving.selected-piece { outline-width:calc(2px / var(--paper-zoom,1)); }
+.eraser-controls [aria-pressed="true"] { border:2px solid #4a4a52; background:#e7e7e9; }
