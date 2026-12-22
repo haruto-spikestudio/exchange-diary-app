@@ -11,18 +11,18 @@ const state = { memberships:{}, inviteExpires:0, orders:{}, orderChanged:{}, pic
 
 // glitter は旧ネオン ID として残す。ラメは別 ID。
 const pens=[
-  {id:'fine',name:'ほそ',width:1.6,alpha:1,dash:[]},
-  {id:'round',name:'まる',width:3,alpha:1,dash:[]},
-  {id:'bold',name:'ふと',width:7,alpha:1,dash:[]},
-  {id:'brush',name:'ふで',width:9,alpha:.95,dash:[]},
-  {id:'marker',name:'マーカー',width:15,alpha:.38,dash:[]},
-  {id:'hi',name:'蛍光',width:22,alpha:.28,dash:[]},
-  {id:'dash',name:'ステッチ',width:3,alpha:1,dash:[7,6]},
-  {id:'dots',name:'ドット',width:5,alpha:1,dash:[.1,8]},
-  {id:'glitter',name:'ネオン',width:4,alpha:.95,dash:[]},
-  {id:'sparkle',name:'ラメ',width:5,alpha:1,dash:[]},
-  {id:'pencil',name:'えんぴつ',width:3,alpha:.8,dash:[]},
-  {id:'colorpencil',name:'色えんぴつ',width:5,alpha:.72,dash:[]}
+  {min:1,max:4,id:'fine',name:'ほそ',width:1.6,alpha:1,dash:[]},
+  {min:1,max:8,id:'round',name:'まる',width:3,alpha:1,dash:[]},
+  {min:3,max:15,id:'bold',name:'ふと',width:7,alpha:1,dash:[]},
+  {min:2,max:20,id:'brush',name:'ふで',width:9,alpha:.95,dash:[]},
+  {min:10,max:30,id:'marker',name:'マーカー',width:15,alpha:.38,dash:[]},
+  {min:10,max:30,id:'hi',name:'蛍光',width:22,alpha:.28,dash:[]},
+  {min:1,max:8,id:'dash',name:'ステッチ',width:3,alpha:1,dash:[7,6]},
+  {min:2,max:12,id:'dots',name:'ドット',width:5,alpha:1,dash:[.1,8]},
+  {min:2,max:12,id:'glitter',name:'ネオン',width:4,alpha:.95,dash:[]},
+  {min:2,max:12,id:'sparkle',name:'ラメ',width:5,alpha:1,dash:[]},
+  {min:1,max:8,id:'pencil',name:'えんぴつ',width:3,alpha:.8,dash:[]},
+  {min:1,max:10,id:'colorpencil',name:'色えんぴつ',width:5,alpha:.72,dash:[]}
 ];
 
 // インク色：画像で頻出するベージュ・茶・黒・グレー・ゴールド等を追加
@@ -240,7 +240,7 @@ function textStyle(f){return `font-family:${fontFamily(f.font)};font-size:${Math
 function toolPanel(){
  const toggle=`<button class="panel-toggle" data-action="toggle-panel" aria-expanded="true">閉じる</button>`;
  if(!state.panelOpen)return '';
- if(state.tool==='pen')return `<div class="deco-panel glass">${toggle}<div id="deco-options"><div class="deco-panel-title">ペン <button class="undo-link" data-action="undo-stroke">元に戻す</button></div><div class="pen-options">${pens.map(p=>`<button class="pen-choice ${state.pen===p.id?'active':''}" data-action="pen:${p.id}" aria-pressed="${state.pen===p.id}"><span class="pen-sample ${p.id}" style="--ink:${state.ink}"></span>${p.name}</button>`).join('')}</div><label class="size-control">太さ <input type="range" min="1" max="30" value="${state.penSize}" data-setting="penSize" aria-label="ペンの太さ"><output>${state.penSize}</output></label><div class="ink-row">${inks.map(([name,color])=>`<button class="ink-choice ${state.ink===color?'active':''}" style="--ink:${color}" data-action="ink:${color}" aria-label="${name}" aria-pressed="${state.ink===color}">${state.ink===color?icons('check'):''}</button>`).join('')}</div></div></div>`;
+ if(state.tool==='pen')return `<div class="deco-panel glass">${toggle}<div id="deco-options"><div class="deco-panel-title">ペン <button class="undo-link" data-action="undo-stroke">元に戻す</button></div><div class="pen-options">${pens.map(p=>`<button class="pen-choice ${state.pen===p.id?'active':''}" data-action="pen:${p.id}" aria-pressed="${state.pen===p.id}"><span class="pen-sample ${p.id}" style="--ink:${state.ink}"></span>${p.name}</button>`).join('')}</div><label class="size-control">太さ <input type="range" min="${pens.find(p=>p.id===state.pen).min}" max="${pens.find(p=>p.id===state.pen).max}" step="0.1" value="${state.penSize}" data-setting="penSize" aria-label="ペンの太さ"><output>${state.penSize}</output></label><div class="ink-row">${inks.map(([name,color])=>`<button class="ink-choice ${state.ink===color?'active':''}" style="--ink:${color}" data-action="ink:${color}" aria-label="${name}" aria-pressed="${state.ink===color}">${state.ink===color?icons('check'):''}</button>`).join('')}</div></div></div>`;
  if(state.tool==='sticker'){const results=stamps[state.stampCategory].map(([label,style],i)=>({label,style,i})).filter(x=>x.label.toLowerCase().includes(state.stampSearch.toLowerCase()));return `<div class="deco-panel glass stamp-panel">${toggle}<div id="deco-options"><div class="deco-panel-title">スタンプ <span>タップして追加</span></div><input class="stamp-search" type="search" placeholder="スタンプを検索" value="${escapeHtml(state.stampSearch)}" aria-label="スタンプを検索"><div class="stamp-tabs">${stampCats.map(([k,v])=>`<button class="${state.stampCategory===k?'active':''}" data-action="stamp-category:${k}" aria-pressed="${state.stampCategory===k}">${v}</button>`).join('')}</div><div class="stamp-options">${results.map(({label,style,i})=>`<button class="stamp-option sample-option" data-action="add-stamp:${i}" aria-label="${escapeHtml(label)}を追加">${stampArt({variant:style,label,text:label},true)}</button>`).join('')||'<p class="subtle">このカテゴリに該当するスタンプはありません</p>'}</div></div></div>`;}
  if(state.tool==='eraser')return `<div class="deco-panel glass eraser-controls">${toggle}<span>なぞった部分を消す</span><label>太さ <input type="range" min="8" max="60" value="${state.eraserSize}" data-setting="eraserSize" aria-label="消しゴムの太さ"></label><button data-action="undo-stroke">元に戻す</button></div>`;
  const f=state.fields[state.selected];
