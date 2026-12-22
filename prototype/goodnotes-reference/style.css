@@ -1797,3 +1797,17 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 .layer-picker,.layer-actions { display:flex; gap:6px; overflow-x:auto; padding:4px 0; }
 .layer-picker button,.layer-actions button { flex:none; min-height:44px; padding:4px 10px; border:1px solid #85858b; border-radius:10px; color:#303038; background:#fff; font-size:13px; }
 .layer-picker button[aria-pressed="true"] { border:2px solid #4a4a52; background:#e7e7e9; }
+.photo-controls p { font-size:13px; line-height:1.5; color:#34343b; }
+.photo-file,.photo-controls label { display:flex; align-items:center; gap:8px; min-height:44px; font-size:13px; }
+.photo-controls input[type=file] { max-width:100%; }
+.photo-controls input[type=range] { flex:1; }
+.photo-actions { display:flex; gap:6px; overflow-x:auto; }
+.photo-actions button,.photo-controls .secondary { flex:none; min-height:44px; padding:5px 10px; border:1px solid #85858b; border-radius:10px; color:#303038; background:#fff; font-size:13px; }
+.photo-actions [aria-pressed=true] { border:2px solid #4a4a52; background:#e7e7e9; }
+.stamp-art.photo { display:block; width:100%; min-height:0; height:auto; padding:0; border:0; border-radius:0; background:#fff; transform:rotate(var(--stamp-angle,0deg)); box-shadow:0 3px 8px #0003; }
+.stamp-art.photo-white { padding:6px; }
+.stamp-art.photo-instant { padding:6px 6px 22px; }
+.photo-crop { aspect-ratio:1; overflow:hidden; position:relative; }
+.photo-crop img { width:100%; height:100%; object-fit:cover; display:block; }
+.photo-preview { max-width:130px; margin:8px auto; }
+.stamp-art.photo { aspect-ratio:1; }
