@@ -1790,3 +1790,7 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 /* 小さなシールでも移動と削除の44px領域が重ならない。 */
 .stamp-field .delete-piece { left:calc(50% - 45px); top:-16px; }
 .stamp-field .move-handle { right:calc(50% - 45px); top:-16px; }
+
+/* 手書き履歴と消し方の操作 */
+.eraser-controls button,.undo-link { min-height:44px; padding:0 8px; font-size:13px; color:#34343b; }
+.eraser-controls [aria-pressed="true"] { border:2px solid #4a4a52; border-radius:10px; background:#e7e7e9; }
