@@ -933,7 +933,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .placed-preview p{ font-size:14px; line-height:1.7; white-space:pre-wrap; margin:0; }
 
 /* ステッカー類の表示 */
-.stamp-field{
+.stamp-art{
   display:grid; place-items:center;
   min-height:42px; padding:6px 12px;
   border:2px solid #f0c7a5;
@@ -945,89 +945,89 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
   text-align:center;
   overflow:hidden;
 }
-.stamp-field.moving{ border-style:dashed; }
-.stamp-field.ribbon{
+.stamp-art.moving{ border-style:dashed; }
+.stamp-art.ribbon{
   color:#5b6aa8; background:#ecf0ff; border-color:#b8c3e8;
   border-radius:6px;
 }
-.stamp-field.bubble{
+.stamp-art.bubble{
   color:#c74a86; background:#fff0f3; border-color:#f4bccf;
 }
-.stamp-field.heart,.stamp-field.sparkle,.stamp-field.smile,
-.stamp-field.flower,.stamp-field.star,.stamp-field.outline{
-  width:auto; min-width:calc(48px * min(var(--stamp-scale, 1), 1)); min-height:calc(48px * min(var(--stamp-scale, 1), 1));
+.stamp-art.heart,.stamp-art.sparkle,.stamp-art.smile,
+.stamp-art.flower,.stamp-art.star,.stamp-art.outline{
+  width:100%; min-width:48px; min-height:0; aspect-ratio:1;
   font-size:28px; border-radius:50%;
 }
-.stamp-field.heart{ color:#e35e94; background:#ffe9f0; border-color:#f6b6c9; }
-.stamp-field.sparkle,.stamp-field.star{ color:#d9a24a; background:#fff6dc; border-color:#f3dc9a; }
-.stamp-field.flower,.stamp-field.outline{ color:#8d71bf; background:#f1edff; border-color:#d5c7ed; }
-.stamp-field.smile{ color:#d99038; background:#fff2d4; border-color:#f3d9a5; }
-.stamp-field.dots{
+.stamp-art.heart{ color:#e35e94; background:#ffe9f0; border-color:#f6b6c9; }
+.stamp-art.sparkle,.stamp-art.star{ color:#d9a24a; background:#fff6dc; border-color:#f3dc9a; }
+.stamp-art.flower,.stamp-art.outline{ color:#8d71bf; background:#f1edff; border-color:#d5c7ed; }
+.stamp-art.smile{ color:#d99038; background:#fff2d4; border-color:#f3d9a5; }
+.stamp-art.dots{
   color:#b06e52; background:#fff4e6; background-image: radial-gradient(#e8a37a 1.5px, transparent 1.5px); background-size:8px 8px;
   font-size:13px; min-height:38px;
 }
-.stamp-field.check{
+.stamp-art.check{
   color:#4c6b7a; background:#eef3f6;
   background-image: repeating-linear-gradient(0deg,#c9d7df 0 5px,transparent 5px 10px),repeating-linear-gradient(90deg,#c9d7df 0 5px,transparent 5px 10px);
   font-size:13px; min-height:38px;
 }
-.stamp-field.twinkle{ color:#a87a2d; background:#fff5c9; border-color:#f3dc9a; font-size:13px; min-height:38px; }
+.stamp-art.twinkle{ color:#a87a2d; background:#fff5c9; border-color:#f3dc9a; font-size:13px; min-height:38px; }
 /* キャラは絵文字を大きく配置、枠は無し */
-.stamp-field.chara{
+.stamp-art.chara{
   background:transparent; border:0; box-shadow:none;
   font-size:30px; min-height:40px; color:inherit;
 }
 /* ふきだし */
-.stamp-field.balloon,.stamp-field.balloon-pink{
+.stamp-art.balloon,.stamp-art.balloon-pink{
   background:#fffdf5; border:1px solid #d4c5aa;
   border-radius:16px; color:#5e4e3a;
   font-size:13px; font-weight:700; letter-spacing:.02em;
   box-shadow: 0 3px 0 #ead6b5;
 }
-.stamp-field.balloon::after,.stamp-field.balloon-pink::after{
+.stamp-art.balloon::after,.stamp-art.balloon-pink::after{
   content:""; position:absolute; left:14px; bottom:-10px;
   width:16px; height:12px; background:inherit;
   border:inherit; border-top:0;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
-.stamp-field.balloon-pink{ background:#ffeef3; border-color:#f0c8d4; color:#a24b76; box-shadow: 0 3px 0 #f3c7d2; }
+.stamp-art.balloon-pink{ background:#ffeef3; border-color:#f0c8d4; color:#a24b76; box-shadow: 0 3px 0 #f3c7d2; }
 /* ワシテープ：横長 */
-.stamp-field.tape-dot,.stamp-field.tape-stripe,.stamp-field.tape-grid,
-.stamp-field.tape-kraft,.stamp-field.tape-cherry,.stamp-field.tape-black{
+.stamp-art.tape-dot,.stamp-art.tape-stripe,.stamp-art.tape-grid,
+.stamp-art.tape-kraft,.stamp-art.tape-cherry,.stamp-art.tape-black{
   min-height:26px; border:0; box-shadow: 0 1px 2px rgba(0,0,0,.1);
   border-radius:2px; color:#5e4e3a;
   font-size:10px; font-weight:700;
   transform: rotate(-3deg);
 }
-.stamp-field.tape-dot{ background:#f9e2d0; background-image:radial-gradient(#d6805f 1.5px, transparent 1.5px); background-size:8px 8px; }
-.stamp-field.tape-stripe{ background: repeating-linear-gradient(90deg,#f0c7a5 0 6px, #f8e1cc 6px 12px); }
-.stamp-field.tape-grid{ background:#eadbc0; background-image: linear-gradient(#c8b28a 1px, transparent 1px),linear-gradient(90deg,#c8b28a 1px, transparent 1px); background-size:7px 7px; }
-.stamp-field.tape-kraft{ background:#c8a97c; color:#fff; }
-.stamp-field.tape-cherry{ background:#f6cbd5; color:#8c4866; }
-.stamp-field.tape-black{ background:#2b2a33; color:#fff; }
+.stamp-art.tape-dot{ background:#f9e2d0; background-image:radial-gradient(#d6805f 1.5px, transparent 1.5px); background-size:8px 8px; }
+.stamp-art.tape-stripe{ background: repeating-linear-gradient(90deg,#f0c7a5 0 6px, #f8e1cc 6px 12px); }
+.stamp-art.tape-grid{ background:#eadbc0; background-image: linear-gradient(#c8b28a 1px, transparent 1px),linear-gradient(90deg,#c8b28a 1px, transparent 1px); background-size:7px 7px; }
+.stamp-art.tape-kraft{ background:#c8a97c; color:#fff; }
+.stamp-art.tape-cherry{ background:#f6cbd5; color:#8c4866; }
+.stamp-art.tape-black{ background:#2b2a33; color:#fff; }
 /* フレーム：枠として大きく */
-.stamp-field.polaroid{
-  background:#fff; padding:6px 6px calc(24px * min(var(--stamp-scale, 1), 1));
+.stamp-art.polaroid{
+  background:#fff; padding:6px 6px 24px;
   border:0;
   box-shadow: 0 6px 16px rgba(0,0,0,.15);
   color:#8f7f6c; font-size:11px;
   display:flex; flex-direction:column; justify-content:flex-end;
-  min-height:calc(120px * min(var(--stamp-scale, 1), 1));
+  min-height:120px;
   border-radius:0;
   transform: rotate(-2deg);
 }
-.stamp-field.polaroid::before{
+.stamp-art.polaroid::before{
   content:""; position:absolute; left:6px; right:6px; top:6px; bottom:30px;
   background: linear-gradient(135deg,#e8e1d6,#cdc1ad);
 }
-.stamp-field.polaroid > span{ position:relative; z-index:2; }
-.stamp-field.memo-card{
+.stamp-art.polaroid > span{ position:relative; z-index:2; }
+.stamp-art.memo-card{
   background:#fffce5; border:0; box-shadow:0 3px 8px rgba(0,0,0,.08);
   color:#a37a39; font-size:12px; font-weight:700;
   background-image: linear-gradient(transparent 85%, #efdca3 86%);
-  min-height:calc(80px * min(var(--stamp-scale, 1), 1)); border-radius:2px;
+  min-height:80px; border-radius:2px;
 }
-.stamp-field.ticket{
+.stamp-art.ticket{
   background:
     radial-gradient(circle at 0 50%, transparent 7px, #efdca3 7px),
     radial-gradient(circle at 100% 50%, transparent 7px, #efdca3 7px);
@@ -1187,9 +1187,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .panel-toggle:focus-visible{ outline-offset:-2px; }
 .ink-choice.active{ position:relative; }
 .placed-preview.text-field{ border:1px solid rgba(60,42,20,.14); }
-.stamp-field.ribbon,.stamp-option.ribbon{ color:#a8694e; background:#fdeedd; border-color:#e9c4a7; }
-.stamp-field.ribbon-green,.stamp-option.ribbon-green{ color:#5a7f66; background:#eaf2e4; border-color:#bcd2b4; border-radius:6px; }
-.stamp-field.ribbon-pink,.stamp-option.ribbon-pink{ color:#a56281; background:#fbeef3; border-color:#e3bccf; border-radius:6px; }
+.stamp-art.ribbon,.stamp-option.ribbon{ color:#a8694e; background:#fdeedd; border-color:#e9c4a7; }
+.stamp-art.ribbon-green,.stamp-option.ribbon-green{ color:#5a7f66; background:#eaf2e4; border-color:#bcd2b4; border-radius:6px; }
+.stamp-art.ribbon-pink,.stamp-option.ribbon-pink{ color:#a56281; background:#fbeef3; border-color:#e3bccf; border-radius:6px; }
 .reaction.unavailable{ border:1px dashed #826f60; opacity:.55; box-shadow:none; cursor:not-allowed; }
 @media (max-width:340px){ .cover-mark b{ font-size:16px; } .list-view .cover-mark{ font-size:6px; } }
 
@@ -1508,7 +1508,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible{
 .drawing-image{ position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; }
 
 .stamp-field{ min-height:calc(42px * var(--stamp-scale, 1)); }
-.stamp-field > span{ transform:scale(var(--stamp-scale, 1)); }
+
 
 /* 2026-12-18: 操作面は静かに、色と素材は日記の中に。 */
 :root{ --text-xs:12px; --text-sm:13px; --text-md:15px; --text-lg:17px; --text-xl:22px; --text-hero:28px; --eyebrow:12px; --surface:#fff; --surface-strong:#fff; }
@@ -1650,3 +1650,143 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 .reaction-intro{display:flex;align-items:center;gap:8px;color:#45454e;font-size:13px;line-height:1.6;margin:8px 0;}
 .reaction-intro span{flex:1;}
 .reaction-intro button{display:grid;place-items:center;border-radius:8px;color:#45454e;}
+
+/* Issue #30: 自作の淡い繊維。背景は紙の描画レイヤーだけに置く。 */
+.page-sheet {
+  background-image: url("paper-fibres.svg");
+  background-size: 128px 128px;
+}
+.page-sheet.grid-paper {
+  background-image: url("paper-fibres.svg"), linear-gradient(#b7c9d5 1px, transparent 1px), linear-gradient(90deg,#b7c9d5 1px, transparent 1px), linear-gradient(#d9e2e7 1px, transparent 1px), linear-gradient(90deg,#d9e2e7 1px, transparent 1px);
+  background-size: 128px 128px, 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+}
+.page-sheet.dot-paper { background-image:url("paper-fibres.svg"), radial-gradient(#b6c8d3 1px,transparent 1.2px); background-size:128px 128px,18px 18px; }
+.page-sheet.lined-paper { background-image:url("paper-fibres.svg"), linear-gradient(90deg,transparent 35px,#c8d3da 35px,#c8d3da 36px,transparent 36px), repeating-linear-gradient(transparent 0 27px,#c9d8e0 27px 28px); background-size:128px 128px,100% 100%,100% 28px; }
+.page-sheet.kraft-paper { background-image:url("paper-fibres.svg"); background-size:128px 128px; }
+/* 操作矩形は回転させず、内側の描画だけを傾ける。 */
+.stamp-field { background:transparent; border:0; padding:0; overflow:visible; box-shadow:none; }
+.stamp-art { position:relative; width:100%; box-sizing:border-box; border:3px solid #fff; box-shadow:0 2px 5px rgba(49,45,40,.22),0 5px 12px rgba(49,45,40,.12); transform:rotate(var(--stamp-angle, 0deg)); pointer-events:none; }
+.stamp-art.ribbon,.stamp-art.pop { color:#643122; }
+.stamp-art.ribbon-green { color:#294d35; }
+.stamp-art.ribbon-pink { color:#6b294a; }
+.stamp-art.bubble,.stamp-art.balloon-pink { color:#6b294a; }
+.stamp-art.chara { background:#fffdf7; border:3px solid white; box-shadow:0 2px 6px #0003; border-radius:45%; }
+.stamp-art.heart,.stamp-art.sparkle,.stamp-art.smile,.stamp-art.flower,.stamp-art.star,.stamp-art.outline { border-color:#fff; box-shadow:0 2px 5px #0003; }
+.stamp-art.pop,.stamp-art.ribbon,.stamp-art.ribbon-green,.stamp-art.ribbon-pink { background-image:linear-gradient(135deg,rgba(255,255,255,.5),transparent 55%); }
+.stamp-art.balloon,.stamp-art.balloon-pink,.stamp-art.memo-card { box-shadow:0 2px 7px #0003; }
+.stamp-art[class*="tape-"] { border:0; border-radius:0; color:#352a22; font-size:12px; min-height:26px; box-shadow:none; opacity:.72; mix-blend-mode:multiply; clip-path:polygon(2% 0,98% 0,100% 12%,98% 25%,100% 38%,98% 51%,100% 64%,98% 78%,100% 90%,98% 100%,2% 100%,0 87%,2% 75%,0 62%,2% 49%,0 37%,2% 24%,0 12%); }
+.stamp-art.tape-black { color:#fff; opacity:.85; }
+.stamp-art.polaroid,.stamp-art.memo-card,.stamp-art.ticket { color:#372b20; font-size:12px; }
+.stamp-art[class*="tape-"]::before { content:""; position:absolute; inset:0; background:url("paper-fibres.svg") repeat; opacity:.7; pointer-events:none; }
+.stamp-art > span { position:relative; z-index:1; }
+.stamp-option.balloon,.stamp-option.balloon-pink,.stamp-option[class*="tape-"],.stamp-option.polaroid,.stamp-option.memo-card,.stamp-option.ticket { font-size:12px; }
+.stamp-option.ribbon,.stamp-option.pop { color:#643122; }
+.stamp-option.ribbon-green { color:#294d35; }
+.stamp-option.ribbon-pink,.stamp-option.balloon-pink { color:#6b294a; }
+.stamp-option[class*="tape-"],.stamp-option.polaroid,.stamp-option.memo-card,.stamp-option.ticket { color:#352a22; }
+.stamp-option.tape-black { color:#fff; }
+.placed-field.stamp-field.moving { background:transparent; }
+.stamp-art:not([class*="tape-"]):not(.polaroid):not(.memo-card):not(.ticket) { border:3px solid #fff; }
+.stamp-art[class*="tape-"],.stamp-art.polaroid,.stamp-art.ticket { transform:rotate(var(--stamp-angle, 0deg)); }
+.stamp-art.balloon,.stamp-art.balloon-pink { background-image:linear-gradient(145deg,rgba(255,255,255,.65),transparent 65%); }
+.stamp-art.memo-card { background-image:linear-gradient(transparent 85%, #efdca3 86%); }
+.stamp-art.dots,.stamp-art.check,.stamp-art.twinkle,.stamp-option.dots,.stamp-option.check,.stamp-option.twinkle { color:#352a22; }
+.placed-field.stamp-field.moving.selected-piece { border:0; outline:2px solid #344d7d; outline-offset:2px; }
+/* テープの背景だけを透かす。文字まで薄くしない。 */
+.stamp-art[class*="tape-"] { background:none; opacity:1; mix-blend-mode:normal; }
+.stamp-art[class*="tape-"]::before { background:#f9e2d0; opacity:.72; mix-blend-mode:multiply; }
+.stamp-art.tape-dot::before { background:radial-gradient(#d6805f 1.5px,transparent 1.5px) 0 0/8px 8px,#f9e2d0; }
+.stamp-art.tape-stripe::before { background:repeating-linear-gradient(90deg,#f0c7a5 0 6px,#f8e1cc 6px 12px); }
+.stamp-art.tape-grid::before { background:linear-gradient(#c8b28a 1px,transparent 1px) 0 0/7px 7px,linear-gradient(90deg,#c8b28a 1px,transparent 1px) 0 0/7px 7px,#eadbc0; }
+.stamp-art.tape-kraft::before { background:#c8a97c; }
+.stamp-art.tape-cherry::before { background:#f6cbd5; }
+.stamp-art.tape-black::before { background:#2b2a33; opacity:.9; }
+.stamp-art[class*="tape-"]::after { content:""; position:absolute; inset:0; background:url("paper-fibres.svg") repeat; pointer-events:none; }
+.stamp-art.heart,.stamp-art.star,.stamp-art.flower { background-image:radial-gradient(ellipse at 35% 15%,#ffffff99,transparent 60%); box-shadow:inset 0 -3px 5px #00000014,0 2px 5px #0003; }
+.pen-sample.sparkle { border-top:4px solid var(--ink); box-shadow:0 -2px 2px #fff inset; }
+.pen-sample.pencil { border-top:2px dashed var(--ink); opacity:.8; }
+.pen-sample.colorpencil { border-top:4px dashed var(--ink); opacity:.72; }
+/* マーカーは別の描画面で紙や文字に乗算し、通常のインクより下に置く。 */
+.marker-layer,.marker-image { position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; mix-blend-mode:multiply; }
+/* 表示順はデータの層に従い、描画入力は透明な独立面が受ける。 */
+.ink-visual { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.draw { z-index:10000; pointer-events:none; }
+.canvas-wrap.pen-active .draw { z-index:10000; pointer-events:auto; }
+.editor-workspace { position:relative; z-index:0; }
+/* 紙面の共通欄と、文字の基線に合わせた刷り罫。 */
+.paper-meta { margin:8px 0 0; color:#3a2f24; font-size:13px; font-weight:600; }
+.paper-meta-date,.paper-weather { display:flex; align-items:center; gap:3px; min-height:44px; }
+.paper-meta-date { flex-wrap:wrap; }
+.date-part { display:inline-grid; place-items:center; width:44px; height:44px; flex:0 0 44px; }
+.date-part input { box-sizing:border-box; width:44px; height:44px; padding:0; border:0; border-bottom:1px solid #8b9ca8; border-radius:0; background:transparent; text-align:center; color:#30271e; font-size:15px; appearance:textfield; -moz-appearance:textfield; }
+.date-part input::-webkit-inner-spin-button,.date-part input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+.date-read { font-size:15px; font-weight:400; border-bottom:1px solid #8b9ca8; }
+.paper-recipient { margin-left:auto; overflow-wrap:anywhere; }
+.paper-weather { gap:8px; }
+.weather-choices { display:flex; }
+.weather-choice { display:grid; place-items:center; position:relative; width:44px; min-width:44px; height:44px; min-height:44px; color:#3a2f24; font-size:20px; background:transparent; border:0; }
+.weather-choice.chosen::before { content:""; position:absolute; inset:3px; border:2px solid #344d7d; border-radius:50%; }
+.sheet-title { margin-top:12px; }
+.placed-field.text-field,.placed-preview.text-field,.placed-field.text-field.moving { border:0; background:transparent; border-radius:0; }
+.placed-field.text-field:focus-within,.placed-field.text-field.moving.selected-piece { outline:2px solid #344d7d; outline-offset:1px; }
+.placed-field.text-field label,.placed-label { color:#3a2f24; line-height:16px; margin-bottom:4px; font-size:13px; }
+.placed-field.text-field textarea,.placed-preview.text-field p { --field-line:max(28px,1.5em); display:block; width:100%; box-sizing:border-box; padding:0; margin:0; min-height:calc(var(--field-line)*2); line-height:var(--field-line); color:#3a2f24; background:linear-gradient(to bottom,transparent calc(100% - 4px),#c4d2d9 calc(100% - 4px),#c4d2d9 calc(100% - 3px),transparent calc(100% - 3px)) 0 0/100% var(--field-line) repeat-y; white-space:pre-wrap; overflow-wrap:anywhere; }
+.app[data-screen="preview"] > main.scroll { z-index:0; }
+.placed-field.text-field textarea::placeholder { color:transparent; }
+.placed-field.text-field textarea:focus::placeholder { color:#3a2f24; }
+.placed-field.text-field textarea { overflow:hidden; }
+/* 紙に貼る動きは見た目の内側だけに適用する。 */
+.stamp-field .stamp-art { transition:transform 120ms ease, filter 120ms ease; }
+.stamp-field.stamp-dragging .stamp-art { transform:rotate(var(--stamp-angle, 0deg)) scale(1.025); filter:drop-shadow(0 5px 5px rgba(40,35,30,.24)); }
+.stamp-field.stamp-arriving .stamp-art { animation:stamp-settle 180ms ease-out both; }
+.stamp-field.stamp-settling .stamp-art { animation:stamp-settle 120ms ease-out both; }
+@keyframes stamp-settle { from { transform:rotate(var(--stamp-angle, 0deg)) scale(1.025); filter:drop-shadow(0 5px 5px rgba(40,35,30,.24)); } to { transform:rotate(var(--stamp-angle, 0deg)) scale(1); filter:none; } }
+@media (prefers-reduced-motion:reduce) {
+  .stamp-field .stamp-art { transition:opacity 120ms ease; transition-duration:120ms !important; }
+  .stamp-field.stamp-dragging .stamp-art { transform:rotate(var(--stamp-angle, 0deg)); filter:none; opacity:.85; }
+  .stamp-field.stamp-arriving .stamp-art,.stamp-field.stamp-settling .stamp-art { animation:stamp-fade 120ms ease-out both; animation-duration:120ms !important; }
+  @keyframes stamp-fade { from { opacity:.85; } to { opacity:1; } }
+}
+/* 文字として選ぶモチーフは、紙面と一覧の両方で読める濃さにする。 */
+.stamp-option.heart,.stamp-art.heart { color:#ad3269; }
+.stamp-option.sparkle,.stamp-option.star,.stamp-art.sparkle,.stamp-art.star { color:#98600e; }
+.stamp-option.flower,.stamp-option.outline,.stamp-art.flower,.stamp-art.outline { color:#70549d; }
+.stamp-option.smile,.stamp-art.smile { color:#98520b; }
+/* テープの染料だけを紙や背後の文字に乗算し、前景の文字は独立して描く。 */
+.tape-underlay { position:absolute; pointer-events:none; mix-blend-mode:multiply; }
+.tape-underlay .stamp-art > span { visibility:hidden; }
+.tape-underlay .stamp-art[class*="tape-"]::before { mix-blend-mode:normal; }
+.stamp-field > .stamp-art[class*="tape-"]::before,.stamp-field > .stamp-art[class*="tape-"]::after { display:none; }
+.tape-underlay .stamp-art { transition:transform 120ms ease,filter 120ms ease; }
+.tape-underlay.stamp-dragging .stamp-art { transform:rotate(var(--stamp-angle,0deg)) scale(1.025); filter:drop-shadow(0 5px 5px rgba(40,35,30,.24)); }
+.tape-underlay.stamp-arriving .stamp-art { animation:stamp-settle 180ms ease-out both; }
+.tape-underlay.stamp-settling .stamp-art { animation:stamp-settle 120ms ease-out both; }
+@media (prefers-reduced-motion:reduce) {
+ .tape-underlay .stamp-art { transition:opacity 120ms ease; transition-duration:120ms !important; }
+ .tape-underlay.stamp-dragging .stamp-art { transform:rotate(var(--stamp-angle,0deg)); filter:none; opacity:.85; }
+ .tape-underlay.stamp-arriving .stamp-art,.tape-underlay.stamp-settling .stamp-art { animation:stamp-fade 120ms ease-out both; animation-duration:120ms !important; }
+}
+.stamp-field > .stamp-art[class*="tape-"]:not(.tape-black) { color:#080604; }
+
+/* 本体だけを倍率変更し、外側の操作領域は44pxのまま保つ。 */
+.stamp-art { zoom:var(--stamp-scale, 1); }
+.feedback { box-sizing:border-box; width:max-content; max-width:calc(100% - 20px); white-space:normal; overflow-wrap:anywhere; text-align:center; }
+
+@media (max-height:500px) { .editor-tools .deco-panel { max-height:max(90px,calc(100dvh - 260px)); } }
+
+.app[data-screen="editor"].has-stamp-error .stamp-error { position:relative; flex:none; order:1; left:auto; top:auto; bottom:auto; transform:none; animation:none; width:auto; max-width:calc(100% - 20px); margin:4px 10px; }
+.app[data-screen="editor"].has-stamp-error .editor-workspace { order:2; }
+.app[data-screen="editor"].has-stamp-error .editor-tools { order:3; }
+
+/* 紙に刷られた行を入力・閲覧で共有する。 */
+.page-sheet.grid-paper { background-size:128px 128px,112px 112px,112px 112px,28px 28px,28px 28px; }
+.page-sheet.grid-paper .text-field textarea,.page-sheet.grid-paper .text-field p,.page-sheet.lined-paper .text-field textarea,.page-sheet.lined-paper .text-field p { background:none; }
+.sample-option { overflow:hidden; padding:4px; background:#fff; }
+.sample-option .stamp-art { max-width:100%; width:100%; min-height:40px; font-size:12px; }
+.type-paper.grid-paper { background-image:linear-gradient(#b7c9d5 1px,transparent 1px),linear-gradient(90deg,#b7c9d5 1px,transparent 1px),linear-gradient(#d9e2e7 1px,transparent 1px),linear-gradient(90deg,#d9e2e7 1px,transparent 1px);background-size:52px 52px,52px 52px,13px 13px,13px 13px; }
+.type-paper.lined-paper { background-image:repeating-linear-gradient(transparent 0 15px,#c9d8e0 15px 16px); }
+.type-paper.dot-paper { background-image:radial-gradient(#b6c8d3 1px,transparent 1.2px); }
+.sample-option .stamp-art.heart,.sample-option .stamp-art.sparkle,.sample-option .stamp-art.smile,.sample-option .stamp-art.flower,.sample-option .stamp-art.star,.sample-option .stamp-art.outline { width:36px; min-width:0; height:36px; min-height:0; font-size:18px; }
+/* 小さなシールでも移動と削除の44px領域が重ならない。 */
+.stamp-field .delete-piece { left:calc(50% - 45px); top:-16px; }
+.stamp-field .move-handle { right:calc(50% - 45px); top:-16px; }
