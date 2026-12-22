@@ -1686,7 +1686,7 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 .stamp-option[class*="tape-"],.stamp-option.polaroid,.stamp-option.memo-card,.stamp-option.ticket { color:#352a22; }
 .stamp-option.tape-black { color:#fff; }
 .placed-field.stamp-field.moving { background:transparent; }
-.stamp-art:not([class*="tape-"]):not(.polaroid):not(.memo-card):not(.ticket) { border:3px solid #fff; }
+.stamp-art:not([class*="tape-"]):not(.polaroid):not(.memo-card):not(.ticket):not(.photo) { border:3px solid #fff; }
 .stamp-art[class*="tape-"],.stamp-art.polaroid,.stamp-art.ticket { transform:rotate(var(--stamp-angle, 0deg)); }
 .stamp-art.balloon,.stamp-art.balloon-pink { background-image:linear-gradient(145deg,rgba(255,255,255,.65),transparent 65%); }
 .stamp-art.memo-card { background-image:linear-gradient(transparent 85%, #efdca3 86%); }
@@ -1810,7 +1810,7 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 .photo-crop { aspect-ratio:1; overflow:hidden; position:relative; }
 .photo-crop img { width:100%; height:100%; object-fit:cover; display:block; }
 .photo-preview { max-width:130px; margin:8px auto; }
-.stamp-art.photo { aspect-ratio:1; }
+.stamp-art.photo:not(:has(.photo-crop)) { aspect-ratio:1; }
 /* 手書きは日付・タイトルや余白も含めた紙全体に重ねる。 */
 .page-sheet > .draw,.page-sheet > .marker-layer,.page-sheet > .ink-visual,.page-sheet > .marker-image,.page-sheet > .drawing-image { position:absolute; inset:0; width:100%; height:100%; }
 .page-sheet.pen-active > .draw { z-index:10000; pointer-events:auto; }
