@@ -1833,3 +1833,18 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 .photo-file:focus-within { outline:2px solid #344d7d; outline-offset:2px; }
 .photo-controls input[type=range] { accent-color:#45454e; }
 .eraser-controls [aria-pressed] { border:1px solid #85858b; border-radius:10px; background:#fff; }
+
+/* 操作印は紙面から独立し、倍率に関係なく44pxの対象を保つ。 */
+.selected-piece .move-handle { display:none; }
+.selection-overlay { position:fixed; inset:0; z-index:20000; pointer-events:none; }
+.selection-overlay[hidden] { display:none; }
+.selection-overlay button { position:fixed; right:auto; bottom:auto; width:44px; height:44px; padding:0; border:0; background:transparent; box-shadow:none; pointer-events:auto; color:#263c66; font-size:0; }
+.selection-overlay button::before { content:'↘'; position:absolute; left:9px; top:9px; display:grid; place-items:center; width:26px; height:26px; border:1px solid #344d7d; border-radius:50%; background:#fff; font-size:16px; }
+.selection-overlay .rotate-handle::before { content:'⟳'; }
+.selection-overlay .length-handle::before { content:'↔'; }
+.selection-overlay .combined-handle::before { content:'⤢'; }
+.selection-overlay button[hidden] { display:none; }
+.placed-field.moving.selected-piece { outline-width:calc(2px / var(--paper-zoom,1)); }
+/* 紙から出た装飾は紙の端で切り、操作用オーバーレイは外側に残す。 */
+.page-sheet { overflow:clip; }
+.photo-controls .deco-panel-title { position:sticky; top:0; z-index:3; min-height:44px; background:rgba(250,250,249,.98); }
