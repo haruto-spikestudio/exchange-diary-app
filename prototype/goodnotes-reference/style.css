@@ -1820,3 +1820,9 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 .zoom-controls span { min-width:48px; text-align:center; }
 .app[data-screen="editor"] .editor-scroll { overflow:auto; }
 .app[data-screen="editor"] .page-sheet { box-sizing:border-box; }
+.resize-handle,.rotate-handle { position:absolute; width:44px; height:44px; border:1px solid #344d7d; border-radius:50%; background:#fff; color:#263c66; font-size:20px; z-index:20; touch-action:none; }
+.resize-handle { right:-40px; bottom:-36px; }
+.rotate-handle { left:-40px; bottom:-36px; }
+.tape-clip { position:relative; width:100%; overflow:visible; }
+.length-handle { position:absolute; right:-44px; top:calc(50% - 22px); width:44px; height:44px; border:1px solid #344d7d; border-radius:50%; background:#fff; color:#263c66; font-size:20px; z-index:20; touch-action:none; }
+.stamp-field > .tape-clip > .stamp-art[class*="tape-"]::before,.stamp-field > .tape-clip > .stamp-art[class*="tape-"]::after { display:none; }
