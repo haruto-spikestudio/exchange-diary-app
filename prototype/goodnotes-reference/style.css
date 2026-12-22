@@ -1811,3 +1811,12 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 .photo-crop img { width:100%; height:100%; object-fit:cover; display:block; }
 .photo-preview { max-width:130px; margin:8px auto; }
 .stamp-art.photo { aspect-ratio:1; }
+/* 手書きは日付・タイトルや余白も含めた紙全体に重ねる。 */
+.page-sheet > .draw,.page-sheet > .marker-layer,.page-sheet > .ink-visual,.page-sheet > .marker-image,.page-sheet > .drawing-image { position:absolute; inset:0; width:100%; height:100%; }
+.page-sheet.pen-active > .draw { z-index:10000; pointer-events:auto; }
+.page-sheet.placing-text > .draw { z-index:10000; pointer-events:auto; cursor:crosshair; }
+.zoom-controls { display:flex; align-items:center; justify-content:center; gap:8px; color:#303038; font-size:13px; }
+.zoom-controls button { min-width:44px; min-height:44px; border:1px solid #85858b; border-radius:10px; background:#fff; color:#303038; font-size:20px; }
+.zoom-controls span { min-width:48px; text-align:center; }
+.app[data-screen="editor"] .editor-scroll { overflow:auto; }
+.app[data-screen="editor"] .page-sheet { box-sizing:border-box; }
