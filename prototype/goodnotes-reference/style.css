@@ -1848,3 +1848,4 @@ body,.app,.editor-scroll{ background:#f0f0ee; }
 /* 紙から出た装飾は紙の端で切り、操作用オーバーレイは外側に残す。 */
 .page-sheet { overflow:clip; }
 .photo-controls .deco-panel-title { position:sticky; top:0; z-index:3; min-height:44px; background:rgba(250,250,249,.98); }
+.placed-field.stamp-field.moving.selected-piece,.placed-field.text-field.moving.selected-piece { outline-width:calc(2px / var(--paper-zoom,1)); }
